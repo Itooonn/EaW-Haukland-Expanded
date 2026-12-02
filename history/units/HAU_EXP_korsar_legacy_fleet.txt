@@ -1,0 +1,12 @@
+units = {
+    fleet = {
+        name = "Korsar Geschwader"
+        naval_base = 7463
+        task_force = {
+            name = "Korsar Geschwader"
+            location = 7463
+            ship = { name = "KMS Korsar" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "KMS Seeteufel" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = HAU } } }
+        }
+    }
+}

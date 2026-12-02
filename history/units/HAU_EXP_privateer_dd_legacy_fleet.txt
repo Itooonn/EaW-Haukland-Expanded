@@ -1,0 +1,12 @@
+units = {
+    fleet = {
+        name = "Privateer Destroyer Division"
+        naval_base = 7463
+        task_force = {
+            name = "Privateer Destroyer Division"
+            location = 7463
+            ship = { name = "Z-5 Kaper" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-6 Raubvogel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+        }
+    }
+}

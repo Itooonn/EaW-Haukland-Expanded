@@ -150,5 +150,118 @@ ideas = {
                 submarine_4 = { torpedo_attack = 0.20 naval_range = 0.25 sub_visibility = -0.10 fuel_consumption = -0.15 instant = yes }
             }
         }
+
+        HAU_EXP_surface_base_idea = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            equipment_bonus = {
+                ship_hull_light_1 = { build_cost_ic = -0.10 instant = yes }
+                ship_hull_light_2 = { build_cost_ic = -0.10 instant = yes }
+                ship_hull_light_3 = { build_cost_ic = -0.10 instant = yes }
+                ship_hull_light_4 = { build_cost_ic = -0.10 instant = yes }
+                destroyer_1 = { build_cost_ic = -0.10 instant = yes }
+                destroyer_2 = { build_cost_ic = -0.10 instant = yes }
+                destroyer_3 = { build_cost_ic = -0.10 instant = yes }
+                destroyer_4 = { build_cost_ic = -0.10 instant = yes }
+            }
+        }
+
+        HAU_EXP_privateer_surface_idea_1 = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            modifier = {
+                convoy_raiding_efficiency_factor = 0.10
+            }
+        }
+
+        HAU_EXP_privateer_surface_idea_2 = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            modifier = {
+                convoy_raiding_efficiency_factor = 0.10
+            }
+            equipment_bonus = {
+                ship_hull_light_1 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_2 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_3 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_4 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_1 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_2 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_3 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_4 = { naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+            }
+        }
+
+        HAU_EXP_archipelago_guard_idea_1 = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            modifier = {
+                convoy_escort_efficiency = 0.15
+                navy_submarine_detection_factor = 0.15
+                mines_sweeping_by_fleets_factor = 0.10
+            }
+        }
+
+        HAU_EXP_archipelago_guard_idea_2 = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            modifier = {
+                convoy_escort_efficiency = 0.15
+                navy_submarine_detection_factor = 0.15
+                mines_sweeping_by_fleets_factor = 0.10
+            }
+            equipment_bonus = {
+                ship_hull_cruiser_1 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                ship_hull_cruiser_2 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                ship_hull_cruiser_3 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                ship_hull_cruiser_4 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                light_cruiser_1 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                light_cruiser_2 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                light_cruiser_3 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+                light_cruiser_4 = { lg_attack = 0.10 surface_detection = 0.10 instant = yes }
+            }
+        }
+
+        HAU_EXP_corsair_surface_fleet_idea = {
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            picture = HEL_strong_foundations
+            removal_cost = -1
+            modifier = {
+                convoy_escort_efficiency = 0.15
+                navy_submarine_detection_factor = 0.15
+                screening_efficiency = 0.10
+                repair_speed_factor = 0.15
+                mines_sweeping_by_fleets_factor = 0.10
+            }
+            equipment_bonus = {
+                ship_hull_light_1 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_2 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_3 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_light_4 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_1 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_2 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_3 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                destroyer_4 = { build_cost_ic = -0.15 naval_speed = 0.10 torpedo_attack = 0.10 instant = yes }
+                ship_hull_cruiser_1 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                ship_hull_cruiser_2 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                ship_hull_cruiser_3 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                ship_hull_cruiser_4 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                light_cruiser_1 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                light_cruiser_2 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                light_cruiser_3 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+                light_cruiser_4 = { build_cost_ic = -0.10 lg_attack = 0.10 instant = yes }
+            }
+        }
     }
 }

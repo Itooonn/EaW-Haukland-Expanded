@@ -1,0 +1,14 @@
+units = {
+    fleet = {
+        name = "Sturmvogel Flottille"
+        naval_base = 7463
+        task_force = {
+            name = "Sturmvogel Flottille"
+            location = 7463
+            ship = { name = "Z-1 Sturmvogel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-2 Seeadler" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-3 Habicht" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-4 Falke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+        }
+    }
+}

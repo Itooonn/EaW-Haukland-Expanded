@@ -1,0 +1,238 @@
+HAU_naval_raiding = {
+
+	HAU_EXP_convert_civilian_vessels = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_fishing_boats_to_warships
+		}
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 2 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_2_tt
+		days_remove = 35
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 8 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_convert_civilian_vessels"
+			add_to_variable = { loot = -2 }
+		}
+		cancel_trigger = {
+			NOT = { 659 = { is_controlled_by = ROOT } }
+		}
+		cancel_effect = {
+			add_to_variable = { loot = 2 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_convert_civilian_vessels_tt
+			hidden_effect = {
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "HAU_EXP_freibeuter_mtg_fleet"
+				}
+				else = {
+					load_oob = "HAU_EXP_freibeuter_legacy_fleet"
+				}
+			}
+		}
+	}
+
+	HAU_EXP_commission_privateer_destroyers = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_privateers_arsenal
+		}
+		available = {
+			has_completed_focus = HAU_EXP_sturmvogel_flotilla
+			659 = { is_controlled_by = ROOT }
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 4 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_4_tt
+		days_remove = 70
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 10 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_commission_privateer_destroyers"
+			add_to_variable = { loot = -4 }
+		}
+		cancel_trigger = {
+			NOT = { 659 = { is_controlled_by = ROOT } }
+		}
+		cancel_effect = {
+			add_to_variable = { loot = 4 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_privateer_destroyers_tt
+			hidden_effect = {
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "HAU_EXP_privateer_dd_mtg_fleet"
+				}
+				else = {
+					load_oob = "HAU_EXP_privateer_dd_legacy_fleet"
+				}
+			}
+		}
+	}
+
+	HAU_EXP_commission_corsair_cruisers = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_korsar_squadron
+		}
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 6 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_6_tt
+		days_remove = 100
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 12 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_commission_corsair_cruisers"
+			add_to_variable = { loot = -6 }
+		}
+		cancel_trigger = {
+			NOT = { 659 = { is_controlled_by = ROOT } }
+		}
+		cancel_effect = {
+			add_to_variable = { loot = 6 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_corsair_cruisers_tt
+			hidden_effect = {
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "HAU_EXP_corsair_cl_mtg_fleet"
+				}
+				else = {
+					load_oob = "HAU_EXP_corsair_cl_legacy_fleet"
+				}
+			}
+		}
+	}
+
+	HAU_EXP_acquire_foreign_merchants = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_guardians_of_the_archipelago
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 2 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_2_tt
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 8 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_acquire_foreign_merchants"
+			add_to_variable = { loot = -2 }
+		}
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 15
+			}
+		}
+	}
+
+	HAU_EXP_salvage_naval_equipment = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_privateers_arsenal
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 3 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_3_tt
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 9 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_salvage_naval_equipment"
+			add_to_variable = { loot = -3 }
+		}
+		remove_effect = {
+			navy_experience = 25
+		}
+	}
+
+	HAU_EXP_refit_corsair_fleet = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_corsair_surface_fleet
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		custom_cost_trigger = {
+			NOT = { check_variable = { loot < 3 } }
+		}
+		custom_cost_text = HAU_EXP_loot_cost_3_tt
+		days_remove = 30
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { loot < 9 }
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision HAU_EXP_refit_corsair_fleet"
+			add_to_variable = { loot = -3 }
+		}
+		modifier = {
+			repair_speed_factor = 0.25
+			refit_speed = 0.25
+		}
+	}
+}

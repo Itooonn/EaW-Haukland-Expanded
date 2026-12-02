@@ -1,0 +1,16 @@
+units = {
+    fleet = {
+        name = "Geleitflotte"
+        naval_base = 7463
+        task_force = {
+            name = "Geleitflotte"
+            location = 7463
+            ship = { name = "Z-1 Sturmvogel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-2 Seeadler" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-3 Habicht" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "Z-4 Falke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "KMS Korsar" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "KMS Freibeuter" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = HAU } } }
+        }
+    }
+}

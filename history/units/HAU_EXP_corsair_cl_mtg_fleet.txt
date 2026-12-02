@@ -1,0 +1,11 @@
+units = {
+    fleet = {
+        name = "Corsair Cruiser Reinforcement"
+        naval_base = 7463
+        task_force = {
+            name = "Corsair Cruiser Reinforcement"
+            location = 7463
+            ship = { name = "KMS Pirat" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAU version_name = "Korsar Class" } } }
+        }
+    }
+}
