@@ -1,0 +1,15 @@
+units = {
+	fleet = {
+		name = "Hochseeflotte"
+		naval_base = 7463
+		task_force = {
+			name = "Seeadler Geschwader"
+			location = 7463
+			ship = {
+				definition = heavy_cruiser
+				
+				equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAU version_name = "Seeadler Class" } }
+			}
+		}
+	}
+}

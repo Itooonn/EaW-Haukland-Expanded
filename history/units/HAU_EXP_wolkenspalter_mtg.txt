@@ -1,0 +1,11 @@
+units = {
+	fleet = {
+		name = "Wolkenspalter Geschwader"
+		naval_base = 7463
+		task_force = {
+			name = "Wolkenspalter Geschwader"
+			location = 7463
+			ship = { name = "KMS Wolkenspalter" definition = battle_cruiser equipment = { ship_hull_heavy_1 = { amount = 1 owner = HAU version_name = "Wolkenspalter Class" } } }
+		}
+	}
+}

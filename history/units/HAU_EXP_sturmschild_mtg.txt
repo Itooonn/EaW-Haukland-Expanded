@@ -1,0 +1,12 @@
+units = {
+	fleet = {
+		name = "Sturmschild Geschwader"
+		naval_base = 7463
+		task_force = {
+			name = "Sturmschild Geschwader"
+			location = 7463
+			ship = { name = "KMS Sturmschild" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAU version_name = "Sturmschild Class" } } }
+			ship = { name = "KMS Himmelwacht" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAU version_name = "Sturmschild Class" } } }
+		}
+	}
+}

@@ -1,0 +1,15 @@
+units = {
+	fleet = {
+		name = "Hochseeflotte"
+		naval_base = 7463
+		task_force = {
+			name = "Weltenfresser II Geschwader"
+			location = 7463
+			ship = {
+				definition = battleship
+				
+				equipment = { ship_hull_heavy_6 = { amount = 1 owner = HAU version_name = "Weltenfresser II Class" } }
+			}
+		}
+	}
+}

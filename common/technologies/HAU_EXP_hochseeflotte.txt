@@ -1,0 +1,46 @@
+﻿technologies = {
+	HAU_EXP_armada_stats_cruisers = {
+		allow = { always = no }
+		research_cost = 1
+		heavy_cruiser = { naval_range = 0.15 build_cost_ic = -0.10 }
+	}
+	HAU_EXP_armada_stats_fast = {
+		allow = { always = no }
+		research_cost = 1
+		battle_cruiser = { naval_speed = 0.10 hg_attack = 0.10 fuel_consumption = -0.10 }
+	}
+	HAU_EXP_armada_stats_raiders = {
+		convoy_raiding_efficiency_factor = 0.10
+		carrier = { naval_range = 0.10 }
+		allow = { always = no }
+		research_cost = 1
+		battleship = { naval_range = 0.10 }
+		battle_cruiser = { naval_range = 0.10 }
+	}
+	HAU_EXP_armada_stats_fortresses = {
+		allow = { always = no }
+		research_cost = 1
+		battleship = { armor_value = 0.10 max_organisation = 5 }
+	}
+	HAU_EXP_armada_stats_armor = {
+		carrier = { armor_value = 0.15 }
+		allow = { always = no }
+		research_cost = 1
+		heavy_cruiser = { armor_value = 0.15 }
+		battle_cruiser = { armor_value = 0.15 }
+		battleship = { armor_value = 0.05 }
+	}
+	HAU_EXP_armada_stats_successors = {
+		allow = { always = no }
+		research_cost = 1
+		battleship = { hg_attack = 0.15 }
+	}
+	HAU_EXP_armada_stats_fleet = {
+		allow = { always = no }
+		research_cost = 1
+		carrier = { max_organisation = 4 armor_value = 0.15 naval_range = 0.15 fuel_consumption = -0.10 }
+		battleship = { max_organisation = 5 armor_value = 0.15 naval_range = 0.15 fuel_consumption = -0.10 }
+		battle_cruiser = { max_organisation = 5 armor_value = 0.15 naval_range = 0.15 fuel_consumption = -0.10 naval_speed = 0.10 }
+		heavy_cruiser = { build_cost_ic = -0.10 max_organisation = 4 armor_value = 0.15 naval_range = 0.15 fuel_consumption = -0.10 }
+	}
+}

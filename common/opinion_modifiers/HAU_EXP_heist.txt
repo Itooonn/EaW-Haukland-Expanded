@@ -1,0 +1,3 @@
+opinion_modifiers = {
+ HAU_EXP_piracy_protest = { value = -40 decay = 2 }
+}

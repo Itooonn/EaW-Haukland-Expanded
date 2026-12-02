@@ -4037,11 +4037,12 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_guard_the_carriers
 		icon = GFX_goal_generic_navy_cruiser
-		x = -8
+		x = 0
 		y = 1
-		relative_position_id = HAU_EXP_naval_infra_capstone
+		relative_position_id = HAU_EXP_capital_root_placeholder
 		cost = 5.00
-		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
+		prerequisite = { focus = HAU_EXP_capital_root_placeholder }
+		mutually_exclusive = { focus = HAU_EXP_beyond_the_weltenfresser focus = HAU_EXP_why_build_what_we_can_steal }
 
 		ai_will_do = {
 			factor = 50
@@ -4059,8 +4060,8 @@ focus_tree = {
 	}
 
 	shared_focus = {
-		id = HAU_EXP_capital_placeholder_1
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_fast_escort_doctrine
+		icon = GFX_goal_generic_navy_doctrines_tactics
 		x = 0
 		y = 1
 		relative_position_id = HAU_guard_the_carriers
@@ -4068,131 +4069,257 @@ focus_tree = {
 		prerequisite = { focus = HAU_guard_the_carriers }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_1"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_fast_escort_doctrine"
+			navy_experience = 25
+			add_ideas = HAU_EXP_carrier_escort_idea_1
+			add_tech_bonus = {
+				name = HAU_EXP_fast_escort_doctrine
+				bonus = 1.0
+				uses = 1
+				category = naval_equipment
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_capital_placeholder_2
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_dual_purpose_aa_batteries
+		icon = GFX_goal_generic_army_artillery2
 		x = 0
 		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_1
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_1 }
+		relative_position_id = HAU_EXP_fast_escort_doctrine
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_fast_escort_doctrine }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_2"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_dual_purpose_aa_batteries"
+			swap_ideas = {
+				remove_idea = HAU_EXP_carrier_escort_idea_1
+				add_idea = HAU_EXP_carrier_escort_idea_2
+			}
+			add_tech_bonus = {
+				name = HAU_EXP_dual_purpose_aa_batteries
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = HAU_EXP_dual_purpose_aa_batteries
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_capital_placeholder_3
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_skyshield_cruisers
+		icon = GFX_goal_generic_navy_cruiser
 		x = -1
 		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_2
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_2 }
+		relative_position_id = HAU_EXP_dual_purpose_aa_batteries
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_dual_purpose_aa_batteries }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_3"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_skyshield_cruisers"
+			add_tech_bonus = {
+				name = HAU_EXP_skyshield_cruisers
+				bonus = 1.0
+				uses = 2
+				category = cl_tech
+				category = ca_tech
+			}
+			if = {
+				limit = {
+					659 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				659 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_capital_placeholder_4
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_high_speed_capital_hulls
+		icon = GFX_goal_generic_navy_battleship
 		x = 1
 		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_2
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_2 }
-
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_4"
-		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
-	}
-
-	shared_focus = {
-		id = HAU_EXP_capital_placeholder_5
-		icon = GFX_goal_generic_build_navy
-		x = 0
-		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_3
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_3 }
-
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_5"
-		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
-	}
-
-	shared_focus = {
-		id = HAU_EXP_capital_placeholder_6
-		icon = GFX_goal_generic_build_navy
-		x = 0
-		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_4
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_4 }
-
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_6"
-		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
-	}
-
-	shared_focus = {
-		id = HAU_loot_the_ships
-		icon = GFX_focus_generic_trade_interdiction
-		x = 0
-		y = 1
-		relative_position_id = HAU_EXP_marine_placeholder_5
+		relative_position_id = HAU_EXP_dual_purpose_aa_batteries
 		cost = 6.00
-		prerequisite = { focus = HAU_a_grand_flagship }
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_5 }
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_6 }
-		prerequisite = { focus = HAU_EXP_marine_placeholder_5 }
-		prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
-		prerequisite = {
-			focus = HAU_EXP_silent_hunters
-			focus = HAU_EXP_terror_beneath_the_waves
+		prerequisite = { focus = HAU_EXP_dual_purpose_aa_batteries }
+
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_high_speed_capital_hulls"
+			add_tech_bonus = {
+				name = HAU_EXP_high_speed_capital_hulls
+				bonus = 1.0
+				uses = 2
+				category = bb_tech
+				category = bc_tech
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_sturmschild_aa_cruisers
+		icon = GFX_goal_naval_effort
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_skyshield_cruisers
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_skyshield_cruisers }
+		available = {
+			659 = { is_controlled_by = ROOT }
 		}
 
 		ai_will_do = {
-			factor = 50
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_loot_the_ships"
-			add_ideas = HAU_piracy_idea
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_to_variable = {
-				HAU_naval_raiding_probability_var = 10
-				tooltip = HAU_naval_raiding_effectiveness_tt
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_sturmschild_aa_cruisers"
+			navy_experience = 25
+			add_ideas = HAU_EXP_aa_cruiser_screen_idea
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_cruiser } }
+					hidden_effect = { set_technology = { early_ship_hull_cruiser = 1 } }
+				}
+				create_equipment_variant = {
+					name = "Sturmschild Class"
+					type = ship_hull_cruiser_1
+					parent_version = 0
+					modules = {
+						fixed_ship_battery_slot = ship_light_medium_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = cruiser_ship_engine_1
+						fixed_ship_armor_slot = ship_armor_cruiser_1
+						mid_1_custom_slot = ship_anti_air_1
+						mid_2_custom_slot = ship_anti_air_1
+						rear_1_custom_slot = ship_secondaries_1
+					}
+				}
+				custom_effect_tooltip = HAU_EXP_sturmschild_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_sturmschild_mtg"
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_tech = early_light_cruiser } }
+					set_technology = { early_light_cruiser = 1 }
+				}
+				create_equipment_variant = {
+					name = "Sturmschild Class"
+					type = light_cruiser_1
+					upgrades = { ship_anti_air_upgrade = 3 ship_engine_upgrade = 2 }
+				}
+				custom_effect_tooltip = HAU_EXP_sturmschild_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_sturmschild_legacy"
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_wolkenspalter_fast_battleships
+		icon = GFX_goal_generic_navy_battleship
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_high_speed_capital_hulls
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_high_speed_capital_hulls }
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_wolkenspalter_fast_battleships"
+			navy_experience = 25
+			add_ideas = HAU_EXP_fast_aa_capital_idea
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_heavy } }
+					hidden_effect = { set_technology = { early_ship_hull_heavy = 1 } }
+				}
+				create_equipment_variant = {
+					name = "Wolkenspalter Class"
+					type = ship_hull_heavy_1
+					parent_version = 0
+					modules = {
+						fixed_ship_battery_slot = ship_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = heavy_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
+						fixed_ship_armor_slot = ship_armor_bc_1
+						front_1_custom_slot = ship_anti_air_1
+						mid_1_custom_slot = ship_anti_air_1
+						mid_2_custom_slot = ship_secondaries_1
+						rear_1_custom_slot = ship_anti_air_1
+					}
+				}
+				custom_effect_tooltip = HAU_EXP_wolkenspalter_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_wolkenspalter_mtg"
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_tech = early_battlecruiser } }
+					set_technology = { early_battlecruiser = 1 }
+				}
+				create_equipment_variant = {
+					name = "Wolkenspalter Class"
+					type = battle_cruiser_1
+					upgrades = { ship_anti_air_upgrade = 3 ship_engine_upgrade = 3 ship_gun_upgrade = 1 }
+				}
+				custom_effect_tooltip = HAU_EXP_wolkenspalter_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_wolkenspalter_legacy"
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS }
@@ -4203,10 +4330,10 @@ focus_tree = {
 		icon = GFX_goal_generic_navy_battleship
 		x = 1
 		y = 1
-		relative_position_id = HAU_EXP_capital_placeholder_5
+		relative_position_id = HAU_EXP_sturmschild_aa_cruisers
 		cost = 8.00
-		prerequisite = { focus = HAU_EXP_capital_placeholder_5 }
-		prerequisite = { focus = HAU_EXP_capital_placeholder_6 }
+		prerequisite = { focus = HAU_EXP_sturmschild_aa_cruisers }
+		prerequisite = { focus = HAU_EXP_wolkenspalter_fast_battleships }
 
 		ai_will_do = {
 			factor = 50
@@ -4257,6 +4384,59 @@ focus_tree = {
 			}
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_loot_the_ships
+		icon = GFX_focus_generic_trade_interdiction
+		x = 0
+		y = 9
+		relative_position_id = HAU_EXP_naval_infra_capstone
+		cost = 6.00
+		prerequisite = {
+			focus = HAU_EXP_sovereign_of_the_seas
+			focus = HAU_EXP_armada_of_stolen_steel
+			focus = HAU_EXP_carrier_placeholder_5
+			focus = HAU_EXP_carrier_placeholder_6
+		}
+		prerequisite = { focus = HAU_EXP_marine_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
+		prerequisite = {
+			focus = HAU_EXP_silent_hunters
+			focus = HAU_EXP_terror_beneath_the_waves
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_loot_the_ships"
+			add_ideas = HAU_piracy_idea
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				HAU_naval_raiding_probability_var = 10
+				tooltip = HAU_naval_raiding_effectiveness_tt
+			}
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_root_placeholder
+		icon = GFX_goal_generic_build_navy
+		x = -12
+		y = 1
+		relative_position_id = HAU_EXP_naval_infra_capstone
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_root_placeholder"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
 	}
 
     ###SEKRIT TREE###

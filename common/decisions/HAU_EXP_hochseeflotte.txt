@@ -1,0 +1,581 @@
+﻿HAU_naval_raiding = {
+	HAU_EXP_salvage_armaments = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_beyond_the_weltenfresser
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 2
+			
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 4 } } }
+		custom_cost_text = HAU_EXP_armada_cost_4
+		days_remove = 45
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { loot = -4 }
+			
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 2 } } }
+		cancel_effect = {
+			add_to_variable = { loot = 4 }
+			
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_salvage_armaments_reward_tt
+			
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 2  }
+				navy_experience = 50
+				
+			}
+			else = { add_to_variable = { loot = 4 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 12 } } }
+	}
+
+	HAU_EXP_import_armor = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_floating_fortresses
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 4
+			
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 60
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 4 } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_import_armor_reward_tt
+			
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 4  }
+				add_timed_idea = { idea = HAU_EXP_imported_plates days = 120 }
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_commission_seeadler = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_oceans_predators
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7
+			HAU_EXP_seeadler_technology = yes
+			has_country_flag = HAU_EXP_seeadler_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 10 } } }
+		custom_cost_text = HAU_EXP_armada_cost_10
+		days_remove = 180
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { loot = -10 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7
+			HAU_EXP_seeadler_technology = yes
+			has_country_flag = HAU_EXP_seeadler_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 10 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_seeadler_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7
+			HAU_EXP_seeadler_technology = yes
+			has_country_flag = HAU_EXP_seeadler_designed  }
+				HAU_EXP_seeadler_deploy = yes
+				
+			}
+			else = { add_to_variable = { loot = 10 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 18 } } }
+	}
+
+	HAU_EXP_commission_donnersturm = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_high_seas_raiders
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9
+			HAU_EXP_donnersturm_technology = yes
+			has_country_flag = HAU_EXP_donnersturm_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 15 } } }
+		custom_cost_text = HAU_EXP_armada_cost_15
+		days_remove = 240
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { loot = -15 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9
+			HAU_EXP_donnersturm_technology = yes
+			has_country_flag = HAU_EXP_donnersturm_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 15 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_donnersturm_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9
+			HAU_EXP_donnersturm_technology = yes
+			has_country_flag = HAU_EXP_donnersturm_designed  }
+				HAU_EXP_donnersturm_deploy = yes
+				
+			}
+			else = { add_to_variable = { loot = 15 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 23 } } }
+	}
+
+	HAU_EXP_commission_weltenfresser_ii = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_successors_of_the_weltenfresser
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_weltenfresser_ii_technology = yes
+			has_country_flag = HAU_EXP_weltenfresser_ii_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 20 } } }
+		custom_cost_text = HAU_EXP_armada_cost_20
+		days_remove = 365
+		days_re_enable = 365
+		complete_effect = {
+			add_to_variable = { loot = -20 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_weltenfresser_ii_technology = yes
+			has_country_flag = HAU_EXP_weltenfresser_ii_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 20 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_weltenfresser_ii_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_weltenfresser_ii_technology = yes
+			has_country_flag = HAU_EXP_weltenfresser_ii_designed  }
+				HAU_EXP_weltenfresser_ii_deploy = yes
+				
+			}
+			else = { add_to_variable = { loot = 20 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 28 } } }
+	}
+
+	HAU_EXP_modernize_battle_fleet = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_hochseeflotte
+			
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7
+			
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 60
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7 } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_modernize_battle_fleet_reward_tt
+			
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 7  }
+				add_timed_idea = { idea = HAU_EXP_modernization days = 120 }
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_overhaul_flagship = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_leviathan_project
+			
+			
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = HAU_EXP_overhaul_pending always = no }
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9
+			
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 60
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9 } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_overhaul_flagship_reward_tt
+			
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 9  }
+				add_timed_idea = { idea = HAU_EXP_overhaul days = 90 }
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_lay_down_keel = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_sovereign_of_the_seas
+			NOT = { has_country_flag = HAU_EXP_stage_1_done }
+			
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 60
+		
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			if = { limit = { NOT = { has_country_flag = HAU_EXP_keel_announced } } set_country_flag = HAU_EXP_keel_announced country_event = { id = hau_armada.6 } }
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_lay_down_keel_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed NOT = { has_country_flag = HAU_EXP_stage_1_done } }
+				set_country_flag = HAU_EXP_stage_1_done
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_forge_citadel = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_sovereign_of_the_seas
+			NOT = { has_country_flag = HAU_EXP_stage_2_done }
+			has_country_flag = HAU_EXP_stage_1_done
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 90
+		
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_forge_citadel_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed NOT = { has_country_flag = HAU_EXP_stage_2_done } }
+				set_country_flag = HAU_EXP_stage_2_done
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_mount_batteries = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_sovereign_of_the_seas
+			NOT = { has_country_flag = HAU_EXP_stage_3_done }
+			has_country_flag = HAU_EXP_stage_2_done
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 90
+		
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_mount_batteries_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed NOT = { has_country_flag = HAU_EXP_stage_3_done } }
+				set_country_flag = HAU_EXP_stage_3_done
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_install_propulsion = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_sovereign_of_the_seas
+			NOT = { has_country_flag = HAU_EXP_stage_4_done }
+			has_country_flag = HAU_EXP_stage_3_done
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 60
+		
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_install_propulsion_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed NOT = { has_country_flag = HAU_EXP_stage_4_done } }
+				set_country_flag = HAU_EXP_stage_4_done
+				
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+
+	HAU_EXP_commission_leviathan = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_sovereign_of_the_seas
+			NOT = { has_country_flag = HAU_EXP_stage_5_done }
+			has_country_flag = HAU_EXP_stage_4_done
+		}
+		available = {
+			HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed
+			NOT = { has_country_flag = HAU_EXP_yard_busy }
+		}
+		cost = 0
+		custom_cost_trigger = { NOT = { check_variable = { loot < 5 } } }
+		custom_cost_text = HAU_EXP_armada_cost_5
+		days_remove = 30
+		
+		complete_effect = {
+			add_to_variable = { loot = -5 }
+			set_country_flag = HAU_EXP_yard_busy
+			add_ideas = HAU_EXP_yard_commitment
+			
+		}
+		cancel_trigger = { NOT = { AND = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed } } }
+		cancel_effect = {
+			add_to_variable = { loot = 5 }
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+		}
+		remove_effect = {
+			custom_effect_tooltip = HAU_EXP_commission_leviathan_reward_tt
+			remove_ideas = HAU_EXP_yard_commitment
+			clr_country_flag = HAU_EXP_yard_busy
+			if = {
+				limit = { HAU_EXP_capital_port = yes
+			num_of_naval_factories > 14
+			HAU_EXP_leviathan_technology = yes
+			has_country_flag = HAU_EXP_leviathan_designed NOT = { has_country_flag = HAU_EXP_stage_5_done } }
+				set_country_flag = HAU_EXP_stage_5_done
+				custom_effect_tooltip = HAU_EXP_leviathan_status_tt
+				HAU_EXP_leviathan_deploy = yes
+				country_event = { id = hau_armada.7 }
+				news_event = { id = hau_armada.8 }
+			}
+			else = { add_to_variable = { loot = 5 } }
+		}
+		ai_will_do = { factor = 2 modifier = { factor = 0 check_variable = { loot < 13 } } }
+	}
+}

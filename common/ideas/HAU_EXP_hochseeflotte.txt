@@ -1,0 +1,54 @@
+﻿ideas = {
+	country = {
+		HAU_EXP_capital_program = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_heavy = { build_cost_ic = -0.1 instant = yes }
+				ship_hull_carrier = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+		HAU_EXP_capital_fleet = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			modifier = { navy_capital_ship_attack_factor = 0.15 repair_speed_factor = 0.15 convoy_raiding_efficiency_factor = 0.10 }
+			equipment_bonus = {
+				ship_hull_heavy = { build_cost_ic = -0.15 instant = yes }
+				ship_hull_carrier = { build_cost_ic = -0.15 instant = yes }
+
+
+
+
+			}
+		}
+		HAU_EXP_imported_plates = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			equipment_bonus = {
+				ship_hull_heavy = { build_cost_ic = -0.1 instant = yes }
+				ship_hull_carrier = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+		HAU_EXP_modernization = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			modifier = { refit_speed = 0.20 }
+		}
+		HAU_EXP_overhaul = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			modifier = { repair_speed_factor = 0.15 }
+		}
+		HAU_EXP_yard_commitment = {
+			allowed = { always = no }
+			picture = the_long_lance
+			removal_cost = -1
+			modifier = { industrial_capacity_dockyard = -0.30 }
+		}
+	}
+}

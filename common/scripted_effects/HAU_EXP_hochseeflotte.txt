@@ -1,0 +1,142 @@
+﻿HAU_EXP_seeadler_design = {
+	if = {
+		limit = { NOT = { has_country_flag = HAU_EXP_seeadler_designed } HAU_EXP_seeadler_technology = yes }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "Seeadler Class"
+				type = ship_hull_cruiser_1
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_1
+					fixed_ship_engine_slot = cruiser_ship_engine_1
+					fixed_ship_armor_slot = ship_armor_cruiser_1
+					
+				}
+			}
+		}
+		else = {
+			create_equipment_variant = {
+				name = "Seeadler Class"
+				type = heavy_cruiser_1
+				upgrades = { ship_gun_upgrade = 1 ship_engine_upgrade = 3 ship_armor_upgrade = 1 }
+			}
+		}
+		set_country_flag = HAU_EXP_seeadler_designed
+	}
+}
+HAU_EXP_seeadler_deploy = {
+	if = {
+		limit = { HAU_EXP_capital_port = yes has_country_flag = HAU_EXP_seeadler_designed }
+		if = { limit = { has_dlc = "Man the Guns" } load_oob = "HAU_EXP_seeadler_mtg" }
+		else = { load_oob = "HAU_EXP_seeadler_legacy" }
+	}
+}
+HAU_EXP_donnersturm_design = {
+	if = {
+		limit = { NOT = { has_country_flag = HAU_EXP_donnersturm_designed } HAU_EXP_donnersturm_technology = yes }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "Donnersturm Class"
+				type = ship_hull_heavy_1
+				parent_version = 0
+				modules = {
+					fixed_ship_anti_air_slot = ship_anti_air_3
+					fixed_ship_battery_slot = ship_heavy_battery_1
+					fixed_ship_engine_slot = heavy_ship_engine_1
+					fixed_ship_armor_slot = ship_armor_bc_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+					
+				}
+			}
+		}
+		else = {
+			create_equipment_variant = {
+				name = "Donnersturm Class"
+				type = battle_cruiser_1
+				upgrades = { ship_gun_upgrade = 2 ship_engine_upgrade = 3 ship_armor_upgrade = 1 }
+			}
+		}
+		set_country_flag = HAU_EXP_donnersturm_designed
+	}
+}
+HAU_EXP_donnersturm_deploy = {
+	if = {
+		limit = { HAU_EXP_capital_port = yes has_country_flag = HAU_EXP_donnersturm_designed }
+		if = { limit = { has_dlc = "Man the Guns" } load_oob = "HAU_EXP_donnersturm_mtg" }
+		else = { load_oob = "HAU_EXP_donnersturm_legacy" }
+	}
+}
+HAU_EXP_weltenfresser_ii_design = {
+	if = {
+		limit = { NOT = { has_country_flag = HAU_EXP_weltenfresser_ii_designed } HAU_EXP_weltenfresser_ii_technology = yes }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "Weltenfresser II Class"
+				type = ship_hull_heavy_6
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_3
+					fixed_ship_engine_slot = heavy_ship_engine_3
+					fixed_ship_armor_slot = ship_armor_bb_3
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+					fixed_ship_anti_air_slot = ship_anti_air_3
+					front_1_custom_slot = ship_heavy_battery_3
+				}
+			}
+		}
+		else = {
+			create_equipment_variant = {
+				name = "Weltenfresser II Class"
+				type = battleship_4
+				upgrades = { ship_gun_upgrade = 3 ship_engine_upgrade = 1 ship_armor_upgrade = 3 }
+			}
+		}
+		set_country_flag = HAU_EXP_weltenfresser_ii_designed
+	}
+}
+HAU_EXP_weltenfresser_ii_deploy = {
+	if = {
+		limit = { HAU_EXP_capital_port = yes has_country_flag = HAU_EXP_weltenfresser_ii_designed }
+		if = { limit = { has_dlc = "Man the Guns" } load_oob = "HAU_EXP_weltenfresser_ii_mtg" }
+		else = { load_oob = "HAU_EXP_weltenfresser_ii_legacy" }
+	}
+}
+HAU_EXP_leviathan_design = {
+	if = {
+		limit = { NOT = { has_country_flag = HAU_EXP_leviathan_designed } HAU_EXP_leviathan_technology = yes }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "Leviathan Class"
+				type = ship_hull_super_heavy_1
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_super_heavy_battery_1
+					fixed_ship_engine_slot = heavy_ship_engine_3
+					fixed_ship_armor_slot = ship_armor_shbb
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+					fixed_ship_anti_air_slot = ship_anti_air_3
+					front_1_custom_slot = ship_super_heavy_battery_1
+				}
+			}
+		}
+		else = {
+			create_equipment_variant = {
+				name = "Leviathan Class"
+				type = SH_battleship_2
+				upgrades = { ship_gun_upgrade = 4 ship_engine_upgrade = 1 ship_armor_upgrade = 3 }
+			}
+		}
+		set_country_flag = HAU_EXP_leviathan_designed
+	}
+}
+HAU_EXP_leviathan_deploy = {
+	if = {
+		limit = { HAU_EXP_capital_port = yes has_country_flag = HAU_EXP_leviathan_designed }
+		if = { limit = { has_dlc = "Man the Guns" } load_oob = "HAU_EXP_leviathan_mtg" }
+		else = { load_oob = "HAU_EXP_leviathan_legacy" }
+	}
+}

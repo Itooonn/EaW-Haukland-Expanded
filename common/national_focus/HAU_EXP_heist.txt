@@ -1,0 +1,135 @@
+﻿shared_focus = {
+	id = HAU_EXP_why_build_what_we_can_steal
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_capital_root_placeholder
+	x = 4
+	y = 1
+	cost = 5
+	prerequisite = { focus = HAU_EXP_capital_root_placeholder }
+	mutually_exclusive = { focus = HAU_EXP_beyond_the_weltenfresser focus = HAU_guard_the_carriers }
+	
+	completion_reward = {
+		navy_experience = 25
+		add_to_variable = { loot = 5 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_admiralties_most_wanted
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_why_build_what_we_can_steal
+	x = 0
+	y = 1
+	cost = 5
+	prerequisite = { focus = HAU_EXP_why_build_what_we_can_steal }
+	
+	completion_reward = {
+		add_to_variable = { HAU_naval_raiding_probability_var = 5 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_eyes_across_the_oceans
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_admiralties_most_wanted
+	x = -1
+	y = 1
+	cost = 6
+	prerequisite = { focus = HAU_EXP_admiralties_most_wanted }
+	
+	completion_reward = {
+		add_to_variable = { HAU_EXP_heist_preparation = 20 }
+		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_black_flag_squadron
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_admiralties_most_wanted
+	x = 1
+	y = 1
+	cost = 6
+	prerequisite = { focus = HAU_EXP_admiralties_most_wanted }
+	
+	completion_reward = {
+		navy_experience = 25
+		add_to_variable = { HAU_EXP_heist_preparation = 15 }
+		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_friends_in_foreign_ports
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_eyes_across_the_oceans
+	x = 0
+	y = 1
+	cost = 6
+	prerequisite = { focus = HAU_EXP_eyes_across_the_oceans }
+	
+	completion_reward = {
+		add_to_variable = { HAU_EXP_heist_preparation = 15 }
+		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_finest_of_our_pirates
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_black_flag_squadron
+	x = 0
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_black_flag_squadron }
+	
+	completion_reward = {
+		navy_experience = 50
+		add_to_variable = { HAU_EXP_heist_preparation = 25 }
+		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_grand_heist
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_friends_in_foreign_ports
+	x = 1
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_friends_in_foreign_ports }
+	prerequisite = { focus = HAU_EXP_finest_of_our_pirates }
+	completion_reward = {
+		if = { limit = { HAU_EXP_heist_ready = yes } set_country_flag = HAU_EXP_crew_at_sea country_event = { id = hau_heist.1 } }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_rechristen_the_prize
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_grand_heist
+	x = 0
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_grand_heist }
+	available = { has_country_flag = HAU_EXP_heist_won }
+	completion_reward = {
+		navy_experience = 50
+		add_war_support = 0.05
+		country_event = { id = hau_heist.10 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_armada_of_stolen_steel
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_rechristen_the_prize
+	x = 0
+	y = 1
+	cost = 10
+	prerequisite = { focus = HAU_EXP_rechristen_the_prize }
+	
+	completion_reward = {
+		add_ideas = HAU_EXP_stolen_steel
+	}
+}

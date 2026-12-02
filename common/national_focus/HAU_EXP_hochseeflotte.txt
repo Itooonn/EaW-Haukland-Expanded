@@ -1,0 +1,193 @@
+﻿shared_focus = {
+	id = HAU_EXP_beyond_the_weltenfresser
+	icon = GFX_goal_generic_construct_naval_dockyard
+	relative_position_id = HAU_EXP_capital_root_placeholder
+	x = -4
+	y = 1
+	cost = 5
+	prerequisite = { focus = HAU_EXP_capital_root_placeholder }
+	mutually_exclusive = { focus = HAU_guard_the_carriers focus = HAU_EXP_why_build_what_we_can_steal }
+	
+	available = { HAU_EXP_capital_port = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		navy_experience = 50
+		659 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		add_ideas = HAU_EXP_capital_program
+		country_event = { id = hau_armada.1 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_oceans_predators
+	icon = GFX_goal_generic_navy_cruiser
+	relative_position_id = HAU_EXP_beyond_the_weltenfresser
+	x = -1
+	y = 1
+	cost = 6
+	prerequisite = { focus = HAU_EXP_beyond_the_weltenfresser }
+	
+	available = { HAU_EXP_seeadler_technology = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		HAU_EXP_seeadler_design = yes
+		set_technology = { popup = no HAU_EXP_armada_stats_cruisers = 1 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_schlachtkreuzer_program
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_oceans_predators
+	x = 0
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_oceans_predators }
+	
+	available = { HAU_EXP_donnersturm_technology = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		HAU_EXP_donnersturm_design = yes
+		navy_experience = 25
+		set_technology = { popup = no HAU_EXP_armada_stats_fast = 1 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_high_seas_raiders
+	icon = GFX_goal_generic_build_navy
+	relative_position_id = HAU_EXP_schlachtkreuzer_program
+	x = 0
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_schlachtkreuzer_program }
+	
+	available = { HAU_EXP_capital_port = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		HAU_EXP_seeadler_deploy = yes
+		HAU_EXP_donnersturm_deploy = yes
+		add_to_variable = { HAU_naval_raiding_probability_var = 5 }
+		navy_experience = 50
+		set_technology = { popup = no HAU_EXP_armada_stats_raiders = 1 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_floating_fortresses
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_beyond_the_weltenfresser
+	x = 1
+	y = 1
+	cost = 6
+	prerequisite = { focus = HAU_EXP_beyond_the_weltenfresser }
+	
+	
+	completion_reward = {
+		navy_experience = 25
+		set_technology = { popup = no HAU_EXP_armada_stats_fortresses = 1 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_haukstahl_initiative
+	icon = GFX_goal_generic_naval_industry
+	relative_position_id = HAU_EXP_floating_fortresses
+	x = 0
+	y = 1
+	cost = 8
+	prerequisite = { focus = HAU_EXP_floating_fortresses }
+	
+	available = { HAU_EXP_capital_port = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		659 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		set_technology = { popup = no HAU_EXP_armada_stats_armor = 1 }
+		add_tech_bonus = { name = HAU_EXP_haukstahl_initiative bonus = 1 uses = 1 category = naval_armor }
+		country_event = { id = hau_armada.2 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_successors_of_the_weltenfresser
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_haukstahl_initiative
+	x = 0
+	y = 1
+	cost = 10
+	prerequisite = { focus = HAU_EXP_haukstahl_initiative }
+	
+	available = { HAU_EXP_capital_port = yes HAU_EXP_weltenfresser_ii_technology = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		HAU_EXP_weltenfresser_ii_design = yes
+		HAU_EXP_weltenfresser_ii_deploy = yes
+		navy_experience = 50
+		set_technology = { popup = no HAU_EXP_armada_stats_successors = 1 }
+		country_event = { id = hau_armada.3 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_hochseeflotte
+	icon = GFX_goal_generic_build_navy
+	relative_position_id = HAU_EXP_high_seas_raiders
+	x = 1
+	y = 1
+	cost = 10
+	prerequisite = { focus = HAU_EXP_high_seas_raiders }
+	prerequisite = { focus = HAU_EXP_successors_of_the_weltenfresser }
+	
+	completion_reward = {
+		navy_experience = 75
+		add_war_support = 0.05
+		add_to_variable = { HAU_naval_raiding_probability_var = 5 }
+		remove_ideas = HAU_EXP_capital_program
+		set_technology = { popup = no HAU_EXP_armada_stats_cruisers = 0 }
+		set_technology = { popup = no HAU_EXP_armada_stats_fast = 0 }
+		set_technology = { popup = no HAU_EXP_armada_stats_raiders = 0 }
+		set_technology = { popup = no HAU_EXP_armada_stats_fortresses = 0 }
+		set_technology = { popup = no HAU_EXP_armada_stats_armor = 0 }
+		set_technology = { popup = no HAU_EXP_armada_stats_successors = 0 }
+		add_ideas = HAU_EXP_capital_fleet
+		set_technology = { popup = no HAU_EXP_armada_stats_fleet = 1 }
+		country_event = { id = hau_armada.4 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_leviathan_project
+	icon = GFX_goal_generic_construct_naval_dockyard
+	relative_position_id = HAU_EXP_hochseeflotte
+	x = 0
+	y = 1
+	cost = 10
+	prerequisite = { focus = HAU_EXP_hochseeflotte }
+	prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
+	available = { HAU_EXP_capital_port = yes num_of_naval_factories > 14 }
+	cancel_if_invalid = yes
+	completion_reward = {
+		659 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		add_breakthrough_progress = { specialization = specialization_naval value = 1 }
+		country_event = { id = hau_armada.5 }
+	}
+}
+
+shared_focus = {
+	id = HAU_EXP_sovereign_of_the_seas
+	icon = GFX_goal_generic_navy_battleship
+	relative_position_id = HAU_EXP_leviathan_project
+	x = 0
+	y = 1
+	cost = 10
+	prerequisite = { focus = HAU_EXP_leviathan_project }
+	
+	available = { HAU_EXP_capital_port = yes HAU_EXP_leviathan_technology = yes }
+	cancel_if_invalid = yes
+	completion_reward = {
+		HAU_EXP_leviathan_design = yes
+		custom_effect_tooltip = HAU_EXP_leviathan_stages_tt
+		navy_experience = 100
+		add_war_support = 0.10
+	}
+}

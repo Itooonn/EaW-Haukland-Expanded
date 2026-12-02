@@ -1,0 +1,134 @@
+﻿add_namespace = hau_heist
+country_event = {
+	id = hau_heist.1
+	title = hau_heist.1.t
+	desc = hau_heist.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	immediate = { add_ideas = HAU_EXP_active_squadron }
+	option = {
+		name = hau_heist.1.a
+		remove_ideas = HAU_EXP_active_squadron
+		clr_country_flag = HAU_EXP_crew_at_sea
+		trigger = { HAU_EXP_heist_ready = yes }
+		set_temp_variable = { chance = HAU_EXP_heist_preparation }
+		multiply_temp_variable = { chance = 0.65 }
+		add_to_temp_variable = { chance = 35 }
+		set_temp_variable = { risk = HAU_EXP_heist_exposure }
+		multiply_temp_variable = { risk = 0.35 }
+		subtract_from_temp_variable = { chance = risk }
+		if = { limit = { has_country_flag = HAU_EXP_mode_legendary } subtract_from_temp_variable = { chance = 45 } }
+		else_if = { limit = { event_target:HAU_EXP_heist_target = { has_navy_size = { size > 99 } } } subtract_from_temp_variable = { chance = 30 } }
+		else_if = { limit = { event_target:HAU_EXP_heist_target = { is_major = yes } } subtract_from_temp_variable = { chance = 20 } }
+		else_if = { limit = { event_target:HAU_EXP_heist_target = { has_navy_size = { size > 29 } } } subtract_from_temp_variable = { chance = 10 } }
+		round_temp_variable = chance
+		clamp_temp_variable = { var = chance min = 5 max = 95 }
+		set_country_flag = { flag = HAU_EXP_heist_cooldown days = 180 value = 1 }
+		set_temp_variable_to_random = { var = heist_roll min = 0 max = 100 integer = yes }
+		if = {
+			limit = { check_variable = { heist_roll < chance } }
+			set_country_flag = HAU_EXP_heist_success_now
+			set_temp_variable = { clean = chance }
+			multiply_temp_variable = { clean = 0.65 }
+			round_temp_variable = clean
+			if = {
+				limit = { check_variable = { heist_roll < clean } }
+				HAU_EXP_deliver_prize = yes
+			}
+			else = { set_country_flag = HAU_EXP_restoring country_event = { id = hau_heist.4 } }
+		}
+		if = { limit = { NOT = { has_country_flag = HAU_EXP_heist_success_now } } add_stability = -0.05 event_target:HAU_EXP_heist_target = { country_event = { id = hau_heist.7 } } country_event = { id = hau_heist.3 } }
+		clr_country_flag = HAU_EXP_heist_success_now
+		set_variable = { HAU_EXP_heist_preparation = 0 }
+		if = { limit = { has_idea = HAU_EXP_stolen_steel } set_variable = { HAU_EXP_heist_preparation = 15 } }
+		add_to_variable = { HAU_EXP_heist_exposure = 8 }
+		clamp_variable = { var = HAU_EXP_heist_exposure min = 0 max = 100 }
+		if = { limit = { NOT = { has_country_flag = HAU_EXP_restoring } }
+		clr_country_flag = HAU_EXP_mode_legendary
+		clr_country_flag = HAU_EXP_mode_heavy_cruiser
+		clr_country_flag = HAU_EXP_mode_battlecruiser
+		clr_country_flag = HAU_EXP_repeat_battleship
+		clear_global_event_target = HAU_EXP_heist_target
+		}
+	}
+	option = {
+		name = hau_heist.1.b
+		if = { limit = { has_country_flag = HAU_EXP_repeat_battleship } add_to_variable = { loot = 4 } }
+		remove_ideas = HAU_EXP_active_squadron
+		clr_country_flag = HAU_EXP_crew_at_sea
+		if = { limit = { has_country_flag = HAU_EXP_mode_legendary } add_to_variable = { loot = 15 } add_political_power = 75 }
+		else_if = { limit = { OR = { has_country_flag = HAU_EXP_mode_battlecruiser has_country_flag = HAU_EXP_mode_heavy_cruiser } } add_to_variable = { loot = 3 } }
+		set_country_flag = { flag = HAU_EXP_heist_cooldown days = 30 value = 1 }
+		clr_country_flag = HAU_EXP_mode_legendary
+		clr_country_flag = HAU_EXP_mode_heavy_cruiser
+		clr_country_flag = HAU_EXP_mode_battlecruiser
+		clr_country_flag = HAU_EXP_repeat_battleship
+		clear_global_event_target = HAU_EXP_heist_target
+	}
+}
+country_event = {
+	id = hau_heist.2
+	title = hau_heist.2.t
+	desc = hau_heist.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = hau_heist.2.a }
+}
+country_event = {
+	id = hau_heist.3
+	title = hau_heist.3.t
+	desc = hau_heist.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = hau_heist.3.a }
+}
+country_event = { id = hau_heist.6 title = hau_heist.6.t desc = hau_heist.6.d is_triggered_only = yes option = { name = hau_heist.2.a add_ideas = HAU_EXP_legendary_pirates } }
+country_event = {
+	id = hau_heist.4
+	title = hau_heist.4.t
+	desc = hau_heist.4.d
+	is_triggered_only = yes
+	option = { name = hau_heist.4.a }
+}
+country_event = {
+	id = hau_heist.7
+	title = hau_heist.7.t
+	desc = hau_heist.7.d
+	is_triggered_only = yes
+	option = { name = hau_heist.7.a add_opinion_modifier = { target = HAU modifier = HAU_EXP_piracy_protest } }
+	option = { name = hau_heist.7.b HAU = { add_timed_idea = { idea = HAU_EXP_sanctions days = 180 } } }
+	option = { name = hau_heist.7.c HAU = { country_event = { id = hau_heist.8 } } }
+	option = { name = hau_heist.7.d trigger = { NOT = { has_war_with = HAU } } create_wargoal = { type = puppet_wargoal_focus target = HAU } ai_chance = { factor = 1 modifier = { factor = 0 has_war = yes } } }
+	option = { name = hau_heist.7.e }
+}
+country_event = {
+	id = hau_heist.8
+	title = hau_heist.8.t
+	desc = hau_heist.8.d
+	is_triggered_only = yes
+	option = { name = hau_heist.8.a trigger = { NOT = { check_variable = { loot < 5 } } } add_to_variable = { loot = -5 } }
+	option = { name = hau_heist.8.b FROM = { add_opinion_modifier = { target = HAU modifier = HAU_EXP_piracy_protest } } }
+}
+news_event = {
+	id = hau_heist.9
+	title = hau_heist.9.t
+	desc = hau_heist.9.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	major = yes
+	option = { name = hau_heist.9.a }
+}
+country_event = {
+	id = hau_heist.10
+	title = hau_heist.10.t
+	desc = hau_heist.10.d
+	is_triggered_only = yes
+	option = { name = hau_heist.10.a }
+}
+country_event = {
+	id = hau_heist.11
+	title = hau_heist.11.t
+	desc = hau_heist.11.d
+	is_triggered_only = yes
+	option = { name = hau_heist.11.a }
+}

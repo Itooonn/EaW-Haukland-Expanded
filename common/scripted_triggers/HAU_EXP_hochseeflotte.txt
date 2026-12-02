@@ -1,0 +1,64 @@
+﻿HAU_EXP_capital_port = {
+	controls_state = 659
+	controls_province = 7463
+	659 = { any_province_building_level = { province = { id = 7463 } building = naval_base level > 0 } }
+}
+HAU_EXP_seeadler_technology = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		has_tech = early_ship_hull_cruiser
+		has_tech = protected_cruisers
+		has_tech = basic_battery
+		
+	}
+	else = {
+		has_tech = early_heavy_cruiser
+		
+	}
+}
+HAU_EXP_donnersturm_technology = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		has_tech = early_ship_hull_heavy
+		has_tech = pre_dreadnoughts
+		has_tech = antiair2
+		has_tech = basic_battery
+		has_tech = improved_fire_control_system
+		
+	}
+	else = {
+		has_tech = early_battlecruiser
+		
+	}
+}
+HAU_EXP_weltenfresser_ii_technology = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		has_tech = modern_ship_hull_heavy
+		has_tech = improved_heavy_battery
+		has_tech = improved_heavy_armor_scheme
+		has_tech = improved_ship_hull_heavy
+		has_tech = improved_fire_control_system
+		has_tech = antiair2
+		
+	}
+	else = {
+		custom_trigger_tooltip = { tooltip = HAU_EXP_legacy_modern_tt has_tech = advanced_battleship }
+		has_tech = modern_battleship
+	}
+}
+HAU_EXP_leviathan_technology = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		has_tech = basic_heavy_battery
+		has_tech = improved_ship_hull_heavy
+		has_tech = improved_fire_control_system
+		has_tech = antiair2
+		is_special_project_completed = sp:sp_naval_super_heavy_battleship
+	}
+	else = {
+		has_tech = heavy_battleship2
+		is_special_project_completed = sp:sp_naval_super_heavy_battleship
+		
+	}
+}

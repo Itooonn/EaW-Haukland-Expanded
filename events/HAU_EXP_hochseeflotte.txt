@@ -1,0 +1,81 @@
+add_namespace = hau_armada
+
+country_event = {
+	id = hau_armada.1
+	title = hau_armada.1.t
+	desc = hau_armada.1.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.1.a }
+}
+
+country_event = {
+	id = hau_armada.2
+	title = hau_armada.2.t
+	desc = hau_armada.2.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.2.a }
+}
+
+country_event = {
+	id = hau_armada.3
+	title = hau_armada.3.t
+	desc = hau_armada.3.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.3.a }
+}
+
+country_event = {
+	id = hau_armada.4
+	title = hau_armada.4.t
+	desc = hau_armada.4.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.4.a }
+}
+
+country_event = {
+	id = hau_armada.5
+	title = hau_armada.5.t
+	desc = hau_armada.5.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.5.a }
+}
+
+country_event = {
+	id = hau_armada.6
+	title = hau_armada.6.t
+	desc = hau_armada.6.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.6.a }
+}
+
+country_event = {
+	id = hau_armada.7
+	title = hau_armada.7.t
+	desc = hau_armada.7.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	
+	option = { name = hau_armada.7.a }
+}
+
+news_event = {
+	id = hau_armada.8
+	title = hau_armada.8.t
+	desc = hau_armada.8.d
+	picture = GFX_news_event_generic_naval_treaty
+	is_triggered_only = yes
+	major = yes
+	option = { name = hau_armada.8.a }
+}
