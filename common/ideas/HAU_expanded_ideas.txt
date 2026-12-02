@@ -1,0 +1,44 @@
+ideas = {
+    country = {
+
+        HAU_EXP_arsenal_of_the_seas = {
+            allowed = {
+                always = no
+            }
+
+            allowed_civil_war = {
+                always = yes
+            }
+
+            picture = HIRA_hammer
+            removal_cost = -1
+
+            modifier = {
+                industrial_capacity_factory = 0.15
+                industrial_capacity_dockyard = 0.20
+                production_speed_buildings_factor = 0.10
+                production_factory_max_efficiency_factor = 0.10
+            }
+        }
+
+        HAU_EXP_masters_of_the_high_seas = {
+            allowed = {
+                always = no
+            }
+
+            allowed_civil_war = {
+                always = yes
+            }
+
+            picture = HEL_strong_foundations
+            removal_cost = -1
+
+            modifier = {
+                convoy_raiding_efficiency_factor = 0.15
+                naval_speed_factor = 0.10
+                navy_max_range_factor = 0.15
+                industrial_capacity_dockyard = 0.10
+            }
+        }
+    }
+}
