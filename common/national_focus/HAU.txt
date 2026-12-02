@@ -38,7 +38,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_meyers_wild_ride
 		icon = GFX_goal_HAU_hang_the_traitor
-		x = 7
+		x = 14
 		y = 0
 		cost = 5.00
 
@@ -119,7 +119,7 @@ focus_tree = {
 		id = HAU_and_the_griffons_too
 		icon = GFX_goal_revolution
 		x = -2
-		y = 2
+		y = 3
 		relative_position_id = HAU_meyers_wild_ride
 		cost = 5.00
 		prerequisite = { focus = HAU_consolidate_rule }
@@ -140,7 +140,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_a_couple_of_pirates
 		icon = GFX_goal_battleship
-		x = 0
+		x = 1
 		y = 2
 		relative_position_id = HAU_meyers_wild_ride
 		cost = 5.00
@@ -163,7 +163,7 @@ focus_tree = {
 		id = HAU_and_some_mercenaries
 		icon = GFX_goal_military_academy
 		x = 2
-		y = 2
+		y = 3
 		relative_position_id = HAU_meyers_wild_ride
 		cost = 5.00
 		prerequisite = { focus = HAU_consolidate_rule }
@@ -1281,7 +1281,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_bridge_the_archipelago
 		icon = GFX_goal_generic_radar
-		x = 18
+		x = 30
 		y = 0
 		cost = 8.00
 		available = {
@@ -2311,7 +2311,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_branching_out
 		icon = GFX_goal_NOR_statspolitiet
-		x = -9
+		x = -14
 		y = 0
 		cost = 5.00
 		available = {
@@ -2336,7 +2336,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_army_modernisation
 		icon = GFX_goal_military_academy
-		x = 6
+		x = 8
 		y = 1
 		relative_position_id = HAU_branching_out
 		cost = 5.00
@@ -3184,7 +3184,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_reinforce_the_navy
 		icon = GFX_goal_generic_build_navy
-		x = -6
+		x = -14
 		y = 1
 		relative_position_id = HAU_branching_out
 		cost = 5.00
@@ -3207,13 +3207,105 @@ focus_tree = {
 	}
 
 	shared_focus = {
-		id = HAU_naval_aviation
-		icon = GFX_goal_generic_air_fighter2
-		x = -2
+		id = HAU_EXP_naval_infrastructure
+		icon = GFX_goal_generic_build_navy
+		x = 0
 		y = 1
 		relative_position_id = HAU_reinforce_the_navy
 		cost = 5.00
 		prerequisite = { focus = HAU_reinforce_the_navy }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infrastructure"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_naval_infra_left
+		icon = GFX_goal_generic_build_navy
+		x = -2
+		y = 1
+		relative_position_id = HAU_EXP_naval_infrastructure
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infrastructure }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_left"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_naval_infra_center
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_naval_infrastructure
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infrastructure }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_center"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_naval_infra_right
+		icon = GFX_goal_generic_build_navy
+		x = 2
+		y = 1
+		relative_position_id = HAU_EXP_naval_infrastructure
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infrastructure }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_right"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_naval_infra_capstone
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_naval_infra_center
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infra_left }
+		prerequisite = { focus = HAU_EXP_naval_infra_center }
+		prerequisite = { focus = HAU_EXP_naval_infra_right }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_capstone"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_naval_aviation
+		icon = GFX_goal_generic_air_fighter2
+		x = 0
+		y = 1
+		relative_position_id = HAU_carrier_efforts
+		cost = 5.00
+		prerequisite = { focus = HAU_carrier_efforts }
 
 		ai_will_do = {
 			factor = 50
@@ -3252,11 +3344,11 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_carrier_efforts
 		icon = GFX_goal_Land_and_Sea
-		x = -2
-		y = 3
-		relative_position_id = HAU_reinforce_the_navy
+		x = -4
+		y = 1
+		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 5.00
-		prerequisite = { focus = HAU_naval_aviation }
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
 
 		ai_will_do = {
 			factor = 50
@@ -3274,13 +3366,122 @@ focus_tree = {
 	}
 
 	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_1
+		icon = GFX_goal_generic_build_navy
+		x = -1
+		y = 1
+		relative_position_id = HAU_naval_aviation
+		cost = 5.00
+		prerequisite = { focus = HAU_naval_aviation }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_1"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_2
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_naval_aviation
+		cost = 5.00
+		prerequisite = { focus = HAU_naval_aviation }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_2"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_3
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_carrier_placeholder_1
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_1 }
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_2 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_3"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_4
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_carrier_placeholder_3
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_3 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_4"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_5
+		icon = GFX_goal_generic_build_navy
+		x = -1
+		y = 1
+		relative_position_id = HAU_EXP_carrier_placeholder_4
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_4 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_5"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_6
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_carrier_placeholder_4
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_4 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_6"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
 		id = HAU_new_marines
 		icon = GFX_marinefocus
 		x = 0
 		y = 1
-		relative_position_id = HAU_reinforce_the_navy
+		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 7.00
-		prerequisite = { focus = HAU_reinforce_the_navy }
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
 
 		ai_will_do = {
 			factor = 50
@@ -3299,8 +3500,8 @@ focus_tree = {
 		id = HAU_winterhold_base
 		icon = GFX_goal_dockyard_generic_psody
 		x = -1
-		y = 2
-		relative_position_id = HAU_reinforce_the_navy
+		y = 1
+		relative_position_id = HAU_new_marines
 		cost = 6.00
 		prerequisite = { focus = HAU_new_marines }
 		available = {
@@ -3341,8 +3542,8 @@ focus_tree = {
 		id = HAU_haukland_base
 		icon = GFX_goal_naval_effort
 		x = 1
-		y = 2
-		relative_position_id = HAU_reinforce_the_navy
+		y = 1
+		relative_position_id = HAU_new_marines
 		cost = 6.00
 		prerequisite = { focus = HAU_new_marines }
 		available = {
@@ -3388,8 +3589,8 @@ focus_tree = {
 		id = HAU_transport_craft
 		icon = GFX_goal_generic_navy_battleship
 		x = 0
-		y = 3
-		relative_position_id = HAU_reinforce_the_navy
+		y = 2
+		relative_position_id = HAU_new_marines
 		cost = 5.00
 		prerequisite = { focus = HAU_winterhold_base }
 		prerequisite = { focus = HAU_haukland_base }
@@ -3412,13 +3613,104 @@ focus_tree = {
 	}
 
 	shared_focus = {
+		id = HAU_EXP_marine_placeholder_1
+		icon = GFX_goal_generic_build_navy
+		x = -1
+		y = 1
+		relative_position_id = HAU_transport_craft
+		cost = 5.00
+		prerequisite = { focus = HAU_transport_craft }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_1"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_marine_placeholder_2
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_transport_craft
+		cost = 5.00
+		prerequisite = { focus = HAU_transport_craft }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_2"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_marine_placeholder_3
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_marine_placeholder_1
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_marine_placeholder_1 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_3"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_marine_placeholder_4
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_marine_placeholder_2
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_marine_placeholder_2 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_4"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_marine_placeholder_5
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_marine_placeholder_3
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_marine_placeholder_3 }
+		prerequisite = { focus = HAU_EXP_marine_placeholder_4 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_5"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
 		id = HAU_destroyer_focus
 		icon = GFX_goal_generic_wolf_pack
-		x = 2
+		x = 4
 		y = 1
-		relative_position_id = HAU_reinforce_the_navy
+		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 5.00
-		prerequisite = { focus = HAU_reinforce_the_navy }
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
 
 		ai_will_do = {
 			factor = 50
@@ -3436,13 +3728,104 @@ focus_tree = {
 	}
 
 	shared_focus = {
-		id = HAU_submarine_focus
-		icon = GFX_submarine_gen
-		x = 2
-		y = 3
-		relative_position_id = HAU_reinforce_the_navy
+		id = HAU_EXP_screen_placeholder_1
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_destroyer_focus
 		cost = 5.00
 		prerequisite = { focus = HAU_destroyer_focus }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_screen_placeholder_1"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_screen_placeholder_2
+		icon = GFX_goal_generic_build_navy
+		x = -1
+		y = 1
+		relative_position_id = HAU_EXP_screen_placeholder_1
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_screen_placeholder_1 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_screen_placeholder_2"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_screen_placeholder_3
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_screen_placeholder_1
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_screen_placeholder_1 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_screen_placeholder_3"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_screen_placeholder_4
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_screen_placeholder_2
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_screen_placeholder_2 }
+		prerequisite = { focus = HAU_EXP_screen_placeholder_3 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_screen_placeholder_4"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_screen_placeholder_5
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_screen_placeholder_4
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_screen_placeholder_4 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_screen_placeholder_5"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_submarine_focus
+		icon = GFX_submarine_gen
+		x = 8
+		y = 1
+		relative_position_id = HAU_EXP_naval_infra_capstone
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
 
 		ai_will_do = {
 			factor = 50
@@ -3462,11 +3845,11 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_guard_the_carriers
 		icon = GFX_goal_generic_navy_cruiser
-		x = -1
-		y = 4
-		relative_position_id = HAU_reinforce_the_navy
+		x = -8
+		y = 1
+		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 5.00
-		prerequisite = { focus = HAU_carrier_efforts }
+		prerequisite = { focus = HAU_EXP_naval_infra_capstone }
 
 		ai_will_do = {
 			factor = 50
@@ -3484,13 +3867,129 @@ focus_tree = {
 	}
 
 	shared_focus = {
+		id = HAU_EXP_capital_placeholder_1
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_guard_the_carriers
+		cost = 5.00
+		prerequisite = { focus = HAU_guard_the_carriers }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_1"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_placeholder_2
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_1
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_capital_placeholder_1 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_2"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_placeholder_3
+		icon = GFX_goal_generic_build_navy
+		x = -1
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_2
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_capital_placeholder_2 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_3"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_placeholder_4
+		icon = GFX_goal_generic_build_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_2
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_capital_placeholder_2 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_4"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_placeholder_5
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_3
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_capital_placeholder_3 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_5"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_capital_placeholder_6
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_4
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_capital_placeholder_4 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_placeholder_6"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
 		id = HAU_loot_the_ships
 		icon = GFX_focus_generic_trade_interdiction
-		x = 1
-		y = 4
-		relative_position_id = HAU_reinforce_the_navy
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_marine_placeholder_5
 		cost = 6.00
-		prerequisite = { focus = HAU_submarine_focus }
+		prerequisite = {
+			focus = HAU_a_grand_flagship
+			focus = HAU_EXP_carrier_placeholder_5
+			focus = HAU_EXP_carrier_placeholder_6
+			focus = HAU_EXP_marine_placeholder_5
+			focus = HAU_EXP_screen_placeholder_5
+			focus = HAU_EXP_silent_hunters
+			focus = HAU_EXP_terror_beneath_the_waves
+		}
 
 		ai_will_do = {
 			factor = 50
@@ -3510,14 +4009,12 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_a_grand_flagship
 		icon = GFX_goal_generic_navy_battleship
-		x = 0
-		y = 5
-		relative_position_id = HAU_reinforce_the_navy
+		x = 1
+		y = 1
+		relative_position_id = HAU_EXP_capital_placeholder_5
 		cost = 8.00
-		prerequisite = { 
-		focus = HAU_guard_the_carriers 
-		focus = HAU_loot_the_ships 
-		}
+		prerequisite = { focus = HAU_EXP_capital_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_capital_placeholder_6 }
 
 		ai_will_do = {
 			factor = 50
@@ -3575,7 +4072,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_third_times_the_charm
 		icon = GFX_focus_FAT_tricolor_over_griffenheim
-		x = 7
+		x = 14
 		y = 0
 		cost = 5.00
 		bypass = {
@@ -3593,7 +4090,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_remember_the_marshal
 		icon = GFX_focus_FAT_kemerskai
-		x = 6
+		x = 13
 		y = 1
 		cost = 2.00
 		prerequisite = { focus = HAU_third_times_the_charm}
@@ -3609,7 +4106,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_to_unite_under_the_tricolor
 		icon = GFX_goal_generic_national_unity_claws
-		x = 7
+		x = 14
 		y = 2
 		cost = 2.00
 		prerequisite = { focus = HAU_remember_the_marshal }
@@ -3626,7 +4123,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_to_save_griffonia
 		icon = GFX_goal_griffon_harmony_char
-		x = 5
+		x = 12
 		y = 2
 		cost = 2.00
 		prerequisite = { focus = HAU_remember_the_marshal }
@@ -3642,7 +4139,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_hang_the_traitor
 		icon = GFX_goal_HAU_hang_the_traitor
-		x = 8
+		x = 15
 		y = 1
 		cost = 2.00
 		prerequisite = { focus = HAU_third_times_the_charm }
@@ -3658,7 +4155,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_to_learn_from_our_mistakes
 		icon = GFX_goal_griffon_clock
-		x = 9
+		x = 16
 		y = 2
 		cost = 2.00
 		prerequisite = { focus = HAU_hang_the_traitor }
@@ -3674,7 +4171,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_the_haukhamn_conference
 		icon = GFX_goal_generic_government_deals
-		x = 7
+		x = 14
 		y = 3
 		cost = 5.00
 		prerequisite = { focus = HAU_to_save_griffonia }
@@ -3691,7 +4188,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_kemerskai_jrs_plan
 		icon = GFX_goal_ideology_authoritarian_democrat
-		x = 4
+		x = 11
 		y = 4
 		cost = 5.00
 		prerequisite = { focus = HAU_the_haukhamn_conference }
@@ -3722,7 +4219,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_sungliders_plan
 		icon = GFX_goal_ideology_social_conservative
-		x = 7
+		x = 14
 		y = 4
 		cost = 5.00
 		prerequisite = { focus = HAU_the_haukhamn_conference }
@@ -3754,7 +4251,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_emerichs_plan
 		icon = GFX_goal_ideology_social_liberal
-		x = 10
+		x = 17
 		y = 4
 		cost = 5.00
 		prerequisite = { focus = HAU_the_haukhamn_conference }
@@ -3785,7 +4282,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_im_evil
 		icon = GFX_goal_DEI_focus_disband_volksraad
-		x = 3
+		x = 10
 		y = 5
 		cost = 5.00
 		prerequisite = {  focus = HAU_kemerskai_jrs_plan }
@@ -3805,7 +4302,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_i_literally_hate_democracy_lmao
 		icon = GFX_goal_officers
-		x = 3
+		x = 10
 		y = 6
 		cost = 5.00
 		prerequisite = { focus = HAU_im_evil }
@@ -3822,7 +4319,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_chiang_kai_shrekd
 		icon = GFX_goal_national_populism
-		x = 2
+		x = 9
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_i_literally_hate_democracy_lmao }
@@ -3842,7 +4339,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_ok_maybe_we_went_too_far
 		icon = GFX_focus_indy_give_democracy
-		x = 4
+		x = 11
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_i_literally_hate_democracy_lmao }
@@ -3862,7 +4359,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_in_defence_of_the_dream
 		icon = GFX_goal_nested_fortifications
-		x = 5
+		x = 12
 		y = 5
 		cost = 5.00
 		prerequisite = { focus = HAU_sungliders_plan  focus = HAU_kemerskai_jrs_plan }
@@ -3878,7 +4375,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_democracy_in_order
 		icon = GFX_focus_indy_democratic_process
-		x = 7
+		x = 14
 		y = 5
 		cost = 5.00
 		prerequisite = { focus = HAU_sungliders_plan  }
@@ -3894,7 +4391,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_disband_the_csr
 		icon = GFX_goal_break_rifle
-		x = 9
+		x = 16
 		y = 5
 		cost = 5.00
 		prerequisite = { focus = HAU_sungliders_plan  focus = HAU_emerichs_plan }
@@ -3922,7 +4419,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_haukland_integration
 		icon = GFX_goal_construction_engineering
-		x = 11
+		x = 18
 		y = 5
 		cost = 5.00
 		prerequisite = { focus = HAU_emerichs_plan }
@@ -3940,7 +4437,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_a_new_identity
 		icon = GFX_goal_generic_national_unity_claws
-		x = 11
+		x = 18
 		y = 6
 		cost = 5.00
 		prerequisite = { focus = HAU_haukland_integration }
@@ -3957,7 +4454,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_the_republic_of_haukland
 		icon = GFX_focus_FAT_abandon_the_republican_dream
-		x = 12
+		x = 19
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_a_new_identity }
@@ -3994,7 +4491,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_our_dream_above_all
 		icon = GFX_focus_FAT_republic_haukland
-		x = 10
+		x = 17
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_a_new_identity }
@@ -4013,7 +4510,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_go_it_alone
 		icon = GFX_focus_indy_generic_political
-		x = 5
+		x = 12
 		y = 6
 		cost = 5.00
 		prerequisite = { focus = HAU_in_defence_of_the_dream focus = HAU_democracy_in_order }
@@ -4030,7 +4527,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_GRF_protection
 		icon = GFX_goal_GRF_immigration
-		x = 7
+		x = 14
 		y = 6
 		cost = 5.00
 		prerequisite = { focus = HAU_in_defence_of_the_dream focus = HAU_disband_the_csr focus = HAU_democracy_in_order  }
@@ -4059,7 +4556,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_EQS_protection
 		icon = GFX_goal_equestria
-		x = 9
+		x = 16
 		y = 6
 		cost = 5.00
 		prerequisite = { focus = HAU_disband_the_csr focus = HAU_democracy_in_order }
@@ -4091,7 +4588,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_military_primacy
 		icon = GFX_goal_improve_industry
-		x = 6
+		x = 13
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_go_it_alone focus = HAU_GRF_protection focus = HAU_EQS_protection }
@@ -4112,7 +4609,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_welfare
 		icon = GFX_goal_ideology_social_democrat
-		x = 8
+		x = 15
 		y = 7
 		cost = 5.00
 		prerequisite = { focus = HAU_go_it_alone focus = HAU_GRF_protection focus = HAU_EQS_protection }
@@ -4133,8 +4630,8 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_weve_won
 		icon = GFX_focus_FAT_griffonia_integrate_minors
-		x = 7
-		y = 8
+		x = 14
+		y = 9
 		cost = 5.00
 		prerequisite = { focus = HAU_chiang_kai_shrekd focus = HAU_ok_maybe_we_went_too_far focus = HAU_military_primacy focus = HAU_welfare focus = HAU_our_dream_above_all focus = HAU_the_republic_of_haukland }
 		ai_will_do = {
@@ -4150,4 +4647,179 @@ focus_tree = {
 				}
 			}
 		}
+	}
+
+	### Haukland Expanded: Unterseeboot Program ###
+	shared_focus = {
+		id = HAU_EXP_cheap_submarine
+		icon = GFX_focus_generic_midget_submarines
+		x = -1
+		y = 1
+		relative_position_id = HAU_submarine_focus
+		cost = 5.00
+		prerequisite = { focus = HAU_submarine_focus }
+		mutually_exclusive = { focus = HAU_EXP_conventional_submarine }
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_cheap_submarine"
+			navy_experience = 25
+			add_ideas = HAU_EXP_cheap_submarine_idea
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_kleinst_u_boote
+		icon = GFX_focus_generic_midget_submarines
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_cheap_submarine
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_cheap_submarine }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_kleinst_u_boote"
+			if = { limit = { has_dlc = "Man the Guns" NOT = { is_special_project_completed = sp:sp_naval_midget_submarine } } add_breakthrough_progress = { specialization = specialization_naval value = 1.0 } add_breakthrough_points = { specialization = specialization_naval value = 1 } }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_seehund_program
+		icon = GFX_focus_generic_midget_submarines
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_kleinst_u_boote
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_kleinst_u_boote }
+		available = { OR = { NOT = { has_dlc = "Man the Guns" } is_special_project_completed = sp:sp_naval_midget_submarine } }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_seehund_program"
+			swap_ideas = { remove_idea = HAU_EXP_cheap_submarine_idea add_idea = HAU_EXP_seehund_program_idea }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Seehund Class" type = ship_hull_midget_submarine parent_version = 0 modules = { fixed_ship_torpedo_slot = ship_torpedo_sub_1 fixed_ship_engine_slot = sub_ship_engine_1 } } }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_coastal_ambush_fleet
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_seehund_program
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_seehund_program }
+		available = { 659 = { is_controlled_by = ROOT } }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_coastal_ambush_fleet"
+			navy_experience = 50
+			if = { limit = { has_dlc = "Man the Guns" } load_oob = "HAU_EXP_seehund_fleet" }
+			else = { load_oob = "HAU_EXP_coastal_submarine_fleet" }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_silent_hunters
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_coastal_ambush_fleet
+		cost = 10.00
+		prerequisite = { focus = HAU_EXP_coastal_ambush_fleet }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_silent_hunters"
+			swap_ideas = { remove_idea = HAU_EXP_seehund_program_idea add_idea = HAU_EXP_silent_hunters }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_conventional_submarine
+		icon = GFX_submarine_gen
+		x = 1
+		y = 1
+		relative_position_id = HAU_submarine_focus
+		cost = 5.00
+		prerequisite = { focus = HAU_submarine_focus }
+		mutually_exclusive = { focus = HAU_EXP_cheap_submarine }
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_conventional_submarine"
+			navy_experience = 25
+			add_ideas = HAU_EXP_conventional_submarine_idea
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_ocean_going_u_boats
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_conventional_submarine
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_conventional_submarine }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_ocean_going_u_boats"
+			swap_ideas = { remove_idea = HAU_EXP_conventional_submarine_idea add_idea = HAU_EXP_ocean_going_u_boats_idea }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_advanced_torpedoes
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_ocean_going_u_boats
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_ocean_going_u_boats }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_advanced_torpedoes"
+			swap_ideas = { remove_idea = HAU_EXP_ocean_going_u_boats_idea add_idea = HAU_EXP_advanced_torpedoes_idea }
+			add_tech_bonus = { name = HAU_EXP_advanced_torpedoes bonus = 1.00 uses = 1 category = cat_torpedoes }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_unterseebootflottille
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_advanced_torpedoes
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_advanced_torpedoes }
+		available = { 659 = { is_controlled_by = ROOT } }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_unterseebootflottille"
+			navy_experience = 50
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Seewolf Class" type = ship_hull_submarine_1 parent_version = 0 modules = { fixed_ship_torpedo_slot = ship_torpedo_sub_1 fixed_ship_engine_slot = sub_ship_engine_1 fixed_ship_fire_control_system_slot = empty rear_1_custom_slot = empty } } load_oob = "HAU_EXP_conventional_mtg_fleet" }
+			else = { load_oob = "HAU_EXP_conventional_legacy_fleet" }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	shared_focus = {
+		id = HAU_EXP_terror_beneath_the_waves
+		icon = GFX_submarine_gen
+		x = 0
+		y = 1
+		relative_position_id = HAU_EXP_unterseebootflottille
+		cost = 10.00
+		prerequisite = { focus = HAU_EXP_unterseebootflottille }
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_terror_beneath_the_waves"
+			swap_ideas = { remove_idea = HAU_EXP_advanced_torpedoes_idea add_idea = HAU_EXP_terror_beneath_the_waves }
+			add_to_variable = { HAU_naval_raiding_probability_var = 10 tooltip = HAU_naval_raiding_effectiveness_tt }
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}

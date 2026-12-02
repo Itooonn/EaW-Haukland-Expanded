@@ -1,0 +1,22 @@
+units = {
+	fleet = {
+		name = "Seehund Flottille"
+		naval_base = 7463
+		task_force = {
+			name = "Seehund Flottille"
+			location = 7463
+			ship = { name = "Seehund I" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund II" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund III" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund IV" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund V" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund VI" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund VII" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund VIII" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund IX" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund X" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund XI" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+			ship = { name = "Seehund XII" definition = submarine equipment = { ship_hull_midget_submarine = { amount = 1 owner = HAU version_name = "Seehund Class" } } }
+		}
+	}
+}

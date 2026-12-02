@@ -1,0 +1,22 @@
+units = {
+	fleet = {
+		name = "Coastal Submarine Flottille"
+		naval_base = 7463
+		task_force = {
+			name = "Coastal Submarine Flottille"
+			location = 7463
+			ship = { name = "U-1" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-2" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-3" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-4" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-5" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-6" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-7" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-8" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-9" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-10" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-11" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+			ship = { name = "U-12" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+		}
+	}
+}

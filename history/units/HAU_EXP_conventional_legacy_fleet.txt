@@ -1,0 +1,14 @@
+units = {
+    fleet = {
+        name = "Unterseebootflottille"
+        naval_base = 7463
+        task_force = {
+            name = "Unterseebootflottille"
+            location = 7463
+            ship = { name = "U-1" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "U-2" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "U-3" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+            ship = { name = "U-4" definition = submarine equipment = { submarine_1 = { amount = 1 owner = HAU } } }
+        }
+    }
+}
