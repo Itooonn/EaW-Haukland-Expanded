@@ -3804,7 +3804,7 @@ focus_tree = {
 		id = HAU_EXP_screen_placeholder_5
 		icon = GFX_goal_generic_build_navy
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = HAU_EXP_screen_placeholder_4
 		cost = 5.00
 		prerequisite = { focus = HAU_EXP_screen_placeholder_4 }
@@ -3981,12 +3981,12 @@ focus_tree = {
 		y = 1
 		relative_position_id = HAU_EXP_marine_placeholder_5
 		cost = 6.00
+		prerequisite = { focus = HAU_a_grand_flagship }
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_6 }
+		prerequisite = { focus = HAU_EXP_marine_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_screen_placeholder_5 }
 		prerequisite = {
-			focus = HAU_a_grand_flagship
-			focus = HAU_EXP_carrier_placeholder_5
-			focus = HAU_EXP_carrier_placeholder_6
-			focus = HAU_EXP_marine_placeholder_5
-			focus = HAU_EXP_screen_placeholder_5
 			focus = HAU_EXP_silent_hunters
 			focus = HAU_EXP_terror_beneath_the_waves
 		}
