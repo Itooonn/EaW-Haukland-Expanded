@@ -1,0 +1,92 @@
+defined_text = {
+	name = GetHeistTargetLine
+	text = {
+		trigger = {
+			has_country_flag = HAU_EXP_target_selected
+			event_target:HAU_EXP_heist_target = { OR = { tag = EQS has_navy_size = { size > 99 } } }
+		}
+		localization_key = HAU_EXP_dossier_target_superpower
+	}
+	text = {
+		trigger = {
+			has_country_flag = HAU_EXP_target_selected
+			event_target:HAU_EXP_heist_target = { OR = { tag = JER is_major = yes } }
+		}
+		localization_key = HAU_EXP_dossier_target_regional
+	}
+	text = {
+		trigger = {
+			has_country_flag = HAU_EXP_target_selected
+		}
+		localization_key = HAU_EXP_dossier_target_minor
+	}
+	text = {
+		localization_key = HAU_EXP_dossier_target_none
+	}
+}
+
+defined_text = {
+	name = GetHeistHeatLabel
+	text = {
+		trigger = { HAU_EXP_heist_heat_hot = yes }
+		localization_key = HAU_EXP_heat_hot_loc
+	}
+	text = {
+		trigger = { HAU_EXP_heist_heat_warm = yes }
+		localization_key = HAU_EXP_heat_warm_loc
+	}
+	text = {
+		localization_key = HAU_EXP_heat_cold_loc
+	}
+}
+
+defined_text = {
+	name = GetHeistAlertLine
+	text = {
+		trigger = {
+			has_country_flag = HAU_EXP_target_selected
+			event_target:HAU_EXP_heist_target = { has_country_flag = HAU_EXP_harbor_on_alert }
+		}
+		localization_key = HAU_EXP_dossier_alert_active
+	}
+	text = {
+		localization_key = HAU_EXP_dossier_alert_none
+	}
+}
+
+defined_text = {
+	name = GetLaunchHeistCost
+	text = {
+		trigger = { NOT = { has_country_flag = HAU_EXP_heist_won } }
+		localization_key = HAU_EXP_cost_free_loc
+	}
+	text = {
+		trigger = { has_idea = HAU_EXP_stolen_steel }
+		localization_key = HAU_EXP_cost_6_loc
+	}
+	text = {
+		localization_key = HAU_EXP_cost_8_loc
+	}
+}
+
+defined_text = {
+	name = GetLegendaryHeistCost
+	text = {
+		trigger = { has_idea = HAU_EXP_stolen_steel }
+		localization_key = HAU_EXP_cost_24_loc
+	}
+	text = {
+		localization_key = HAU_EXP_cost_30_loc
+	}
+}
+
+defined_text = {
+	name = GetCruiserHeistCost
+	text = {
+		trigger = { has_idea = HAU_EXP_stolen_steel }
+		localization_key = HAU_EXP_cost_5_loc
+	}
+	text = {
+		localization_key = HAU_EXP_cost_6_loc
+	}
+}

@@ -2,6 +2,8 @@ ideas = {
 	country = {
 		HAU_EXP_active_squadron = { removal_cost = -1 modifier = { naval_speed_factor = 0.05 navy_max_range_factor = 0.05 } }
 		HAU_EXP_sanctions = { removal_cost = -1 modifier = { industrial_capacity_dockyard = -0.08 } }
+		HAU_EXP_admiralty_blacklist = { removal_cost = -1 modifier = { industrial_capacity_dockyard = -0.05 political_power_gain = -0.05 } }
+		HAU_EXP_jury_rigged_refit = { removal_cost = -1 modifier = { naval_speed_factor = 0.05 repair_speed_factor = -0.10 } }
 		HAU_EXP_legendary_pirates = { removal_cost = -1 modifier = { war_support_factor = 0.03 } }
 		HAU_EXP_stolen_steel = {
 			allowed = { tag = HAU }
@@ -20,6 +22,7 @@ ideas = {
 				convoy_raiding_efficiency_factor = 0.15
 				experience_gain_navy_factor = 0.15
 				navy_max_range_factor = 0.10
+				repair_speed_factor = 0.20
 			}
 		}
 	}

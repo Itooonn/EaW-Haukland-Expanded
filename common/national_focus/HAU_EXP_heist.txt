@@ -33,7 +33,6 @@ shared_focus = {
 			tooltip = HAU_naval_raiding_effectiveness_tt
 		}
 		unlock_decision_tooltip = HAU_EXP_choose_target_event
-		unlock_decision_tooltip = HAU_EXP_select_prize
 		country_event = { id = hau_heist.12 }
 	}
 }
@@ -53,6 +52,7 @@ shared_focus = {
 			tooltip = HAU_EXP_prep_20_tt
 		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		hidden_effect = { HAU_EXP_update_heist_odds = yes }
 		unlock_decision_tooltip = HAU_EXP_maritime_intelligence
 		unlock_decision_tooltip = HAU_EXP_foreign_documents
 	}
@@ -74,6 +74,7 @@ shared_focus = {
 			tooltip = HAU_EXP_prep_15_tt
 		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		hidden_effect = { HAU_EXP_update_heist_odds = yes }
 		unlock_decision_tooltip = HAU_EXP_finance_squadron
 	}
 }
@@ -93,6 +94,7 @@ shared_focus = {
 			tooltip = HAU_EXP_prep_15_tt
 		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		hidden_effect = { HAU_EXP_update_heist_odds = yes }
 		unlock_decision_tooltip = HAU_EXP_reduce_suspicion
 	}
 }
@@ -113,6 +115,7 @@ shared_focus = {
 			tooltip = HAU_EXP_prep_25_tt
 		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		hidden_effect = { HAU_EXP_update_heist_odds = yes }
 		unlock_decision_tooltip = HAU_EXP_prize_crew
 	}
 }

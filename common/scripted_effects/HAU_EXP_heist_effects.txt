@@ -1,5 +1,4 @@
 # Call in the foreign owner's country scope after resolution and eligibility checks.
-# The battleship caller must also verify the ordinary / legendary eligibility gate.
 HAU_EXP_transfer_heist_battleship = {
 	transfer_ship = { type = battleship target = HAU }
 }
@@ -11,6 +10,93 @@ HAU_EXP_transfer_heist_heavy_cruiser = {
 HAU_EXP_transfer_heist_battlecruiser = {
 	transfer_ship = { type = battle_cruiser target = HAU }
 }
+
+HAU_EXP_sync_heat_spirit = {
+	if = {
+		limit = { HAU_EXP_heist_heat_hot = yes }
+		if = {
+			limit = { NOT = { has_idea = HAU_EXP_admiralty_blacklist } }
+			add_ideas = HAU_EXP_admiralty_blacklist
+		}
+	}
+	else = {
+		if = {
+			limit = { has_idea = HAU_EXP_admiralty_blacklist }
+			remove_ideas = HAU_EXP_admiralty_blacklist
+		}
+	}
+}
+
+HAU_EXP_update_heist_odds = {
+	set_variable = { HAU_EXP_preview_success = HAU_EXP_heist_preparation }
+	multiply_variable = { HAU_EXP_preview_success = 0.65 }
+	add_to_variable = { HAU_EXP_preview_success = 35 }
+	set_temp_variable = { risk = HAU_EXP_heist_exposure }
+	multiply_temp_variable = { risk = 0.35 }
+	subtract_from_variable = { HAU_EXP_preview_success = risk }
+
+	if = {
+		limit = { has_country_flag = HAU_EXP_target_selected }
+		if = {
+			limit = { has_country_flag = HAU_EXP_mode_legendary }
+			subtract_from_variable = { HAU_EXP_preview_success = 45 }
+		}
+		else_if = {
+			limit = { event_target:HAU_EXP_heist_target = { OR = { tag = EQS has_navy_size = { size > 99 } } } }
+			subtract_from_variable = { HAU_EXP_preview_success = 30 }
+		}
+		else_if = {
+			limit = { event_target:HAU_EXP_heist_target = { OR = { tag = JER is_major = yes } } }
+			subtract_from_variable = { HAU_EXP_preview_success = 15 }
+		}
+		if = {
+			limit = {
+				HAU_EXP_heist_heat_hot = yes
+				event_target:HAU_EXP_heist_target = { OR = { tag = EQS tag = JER is_major = yes } }
+			}
+			subtract_from_variable = { HAU_EXP_preview_success = 10 }
+		}
+		if = {
+			limit = { event_target:HAU_EXP_heist_target = { has_country_flag = HAU_EXP_harbor_on_alert } }
+			subtract_from_variable = { HAU_EXP_preview_success = 15 }
+		}
+	}
+
+	add_to_variable = { HAU_EXP_preview_success = HAU_EXP_op_success_mod }
+	round_variable = HAU_EXP_preview_success
+	clamp_variable = { var = HAU_EXP_preview_success min = 5 max = 95 }
+
+	set_variable = { HAU_EXP_preview_clean = HAU_EXP_preview_success }
+	multiply_variable = { HAU_EXP_preview_clean = 0.65 }
+	add_to_variable = { HAU_EXP_preview_clean = HAU_EXP_op_clean_mod }
+	round_variable = HAU_EXP_preview_clean
+	clamp_variable = { var = HAU_EXP_preview_clean min = 0 max = HAU_EXP_preview_success }
+
+	set_variable = { HAU_EXP_preview_damaged = HAU_EXP_preview_success }
+	subtract_from_variable = { HAU_EXP_preview_damaged = HAU_EXP_preview_clean }
+
+	set_variable = { HAU_EXP_preview_fail = 100 }
+	subtract_from_variable = { HAU_EXP_preview_fail = HAU_EXP_preview_success }
+}
+
+HAU_EXP_clear_operation_flags = {
+	clr_country_flag = HAU_EXP_crew_at_sea
+	clr_country_flag = HAU_EXP_mode_legendary
+	clr_country_flag = HAU_EXP_mode_heavy_cruiser
+	clr_country_flag = HAU_EXP_mode_battlecruiser
+	clr_country_flag = HAU_EXP_repeat_battleship
+	clr_country_flag = HAU_EXP_approach_infiltration
+	clr_country_flag = HAU_EXP_approach_mutiny
+	clr_country_flag = HAU_EXP_approach_highseas
+	set_variable = { HAU_EXP_op_success_mod = 0 }
+	set_variable = { HAU_EXP_op_clean_mod = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = HAU_EXP_restoring } }
+		clr_country_flag = HAU_EXP_target_selected
+		clear_global_event_target = HAU_EXP_heist_target
+	}
+}
+
 HAU_EXP_deliver_prize = {
 	if = {
 		limit = {
@@ -26,15 +112,40 @@ HAU_EXP_deliver_prize = {
 	}
 	if = {
 		limit = { has_country_flag = HAU_EXP_mode_heavy_cruiser }
+		set_variable = { HAU_EXP_last_stolen_class = 1 }
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_heavy_cruiser = yes }
 	}
 	else_if = {
 		limit = { has_country_flag = HAU_EXP_mode_battlecruiser }
+		set_variable = { HAU_EXP_last_stolen_class = 2 }
+		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battlecruiser = yes }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_country_flag = HAU_EXP_mode_legendary
+				event_target:HAU_EXP_heist_target = { has_navy_size = { size > 0 unit = battleship } }
+			}
+		}
+		if = {
+			limit = { has_country_flag = HAU_EXP_mode_legendary }
+			set_variable = { HAU_EXP_last_stolen_class = 4 }
+		}
+		else = {
+			set_variable = { HAU_EXP_last_stolen_class = 3 }
+		}
+		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battleship = yes }
+	}
+	else_if = {
+		limit = { event_target:HAU_EXP_heist_target = { has_navy_size = { size > 0 unit = battle_cruiser } } }
+		set_variable = { HAU_EXP_last_stolen_class = 2 }
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battlecruiser = yes }
 	}
 	else = {
-		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battleship = yes }
+		set_variable = { HAU_EXP_last_stolen_class = 1 }
+		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_heavy_cruiser = yes }
 	}
+
 	if = {
 		limit = { check_variable = { advanced_prize > 0 } }
 		set_country_flag = HAU_EXP_studied_advanced_hull
@@ -51,6 +162,10 @@ HAU_EXP_deliver_prize = {
 		navy_experience = 75
 		add_war_support = 0.1
 	}
+	if = {
+		limit = { has_country_flag = HAU_EXP_approach_highseas }
+		navy_experience = 25
+	}
 	clr_country_flag = HAU_EXP_repeat_battleship
 	set_country_flag = HAU_EXP_heist_won
 	add_to_variable = { HAU_EXP_heist_acquisitions = 1 }
@@ -59,7 +174,10 @@ HAU_EXP_deliver_prize = {
 		set_country_flag = HAU_EXP_legendary_won
 		country_event = { id = hau_heist.6 }
 	}
-	event_target:HAU_EXP_heist_target = { country_event = { id = hau_heist.7 } }
+	event_target:HAU_EXP_heist_target = {
+		set_country_flag = { flag = HAU_EXP_harbor_on_alert days = 365 value = 1 }
+		country_event = { id = hau_heist.7 }
+	}
 	country_event = { id = hau_heist.2 }
 	news_event = { id = hau_heist.9 }
 }

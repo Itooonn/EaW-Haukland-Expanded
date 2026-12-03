@@ -7,5 +7,6 @@ HAU_EXP_grand_heist_category = {
 	visible = {
 		has_completed_focus = HAU_EXP_why_build_what_we_can_steal
 	}
+	desc = HAU_EXP_grand_heist_category_desc
 	visible_when_empty = yes
 }
