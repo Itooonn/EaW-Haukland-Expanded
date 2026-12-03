@@ -163,7 +163,6 @@ shared_focus = {
 	y = 1
 	cost = 10
 	prerequisite = { focus = HAU_EXP_hochseeflotte }
-	prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
 	available = { HAU_EXP_capital_port = yes num_of_naval_factories > 14 }
 	cancel_if_invalid = yes
 	completion_reward = {
