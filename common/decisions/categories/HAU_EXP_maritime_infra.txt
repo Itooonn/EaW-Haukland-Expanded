@@ -1,0 +1,10 @@
+HAU_EXP_maritime_infrastructure_category = {
+	icon = generic_industry
+	priority = 8
+	allowed = {
+		original_tag = HAU
+	}
+	visible = {
+		has_completed_focus = HAU_EXP_naval_infrastructure
+	}
+}

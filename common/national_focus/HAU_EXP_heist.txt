@@ -153,7 +153,7 @@ shared_focus = {
 }
 
 shared_focus = {
-	id = HAU_EXP_armada_of_stolen_steel
+	id = HAU_EXP_grey_albatross_returns
 	icon = GFX_goal_generic_navy_battleship
 	relative_position_id = HAU_EXP_rechristen_the_prize
 	x = 0
@@ -162,14 +162,7 @@ shared_focus = {
 	prerequisite = { focus = HAU_EXP_rechristen_the_prize }
 	
 	completion_reward = {
-		add_ideas = HAU_EXP_stolen_steel
-		custom_effect_tooltip = HAU_EXP_armada_of_stolen_steel_tt
-		hidden_effect = {
-			if = {
-				limit = { check_variable = { HAU_EXP_heist_preparation < 15 } }
-				set_variable = { HAU_EXP_heist_preparation = 15 }
-			}
-			HAU_EXP_update_heist_odds = yes
-		}
+		country_event = { id = hau_exp.3301 }
+		add_ideas = HAU_EXP_albatross_reforms
 	}
 }

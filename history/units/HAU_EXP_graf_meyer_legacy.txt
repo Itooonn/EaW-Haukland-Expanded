@@ -1,0 +1,11 @@
+units = {
+	fleet = {
+		name = "Flugzeugträger Graf Meyer"
+		naval_base = 7463
+		task_force = {
+			name = "Flugzeugträger Graf Meyer"
+			location = 7463
+			ship = { name = "KMS Graf Meyer" definition = carrier equipment = { carrier_1 = { amount = 1 owner = HAU version_name = "Graf Meyer Class" } } }
+		}
+	}
+}

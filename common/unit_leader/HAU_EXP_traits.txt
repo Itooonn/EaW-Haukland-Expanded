@@ -1,0 +1,24 @@
+leader_traits = {
+	the_grey_albatross = {
+		type = navy
+		trait_type = personality_trait
+
+		modifier = {
+			naval_coordination = 0.10
+			sortie_efficiency = 0.10
+			positioning = 0.05
+		}
+
+		non_shared_modifier = {
+			experience_gain_factor = 0.10
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+}

@@ -3208,74 +3208,238 @@ focus_tree = {
 
 	shared_focus = {
 		id = HAU_EXP_naval_infrastructure
-		icon = GFX_goal_generic_build_navy
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 0
 		y = 1
 		relative_position_id = HAU_reinforce_the_navy
-		cost = 5.00
+		cost = 6.00
 		prerequisite = { focus = HAU_reinforce_the_navy }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infrastructure"
+			navy_experience = 25
+			add_ideas = HAU_EXP_island_drydocks_idea
+			if = {
+				limit = {
+					659 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = dockyard
+							size > 1
+							include_locked = yes
+						}
+					}
+				}
+				659 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			unlock_decision_category_tooltip = HAU_EXP_maritime_infrastructure_category
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
 		id = HAU_EXP_naval_infra_left
-		icon = GFX_goal_generic_build_navy
+		icon = GFX_goal_dockyard_generic_psody
 		x = -2
 		y = 1
 		relative_position_id = HAU_EXP_naval_infrastructure
-		cost = 5.00
+		cost = 6.00
 		prerequisite = { focus = HAU_EXP_naval_infrastructure }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_left"
+			add_ideas = HAU_EXP_infra_left_idea
+			if = {
+				limit = {
+					659 = { is_controlled_by = ROOT }
+				}
+				659 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 7463
+						instant_build = yes
+					}
+					if = {
+						limit = {
+							free_building_slots = {
+								building = dockyard
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = dockyard
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					658 = { is_controlled_by = ROOT }
+				}
+				658 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 10522
+						instant_build = yes
+					}
+					if = {
+						limit = {
+							free_building_slots = {
+								building = dockyard
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = dockyard
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.75
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
 		id = HAU_EXP_naval_infra_center
-		icon = GFX_goal_generic_build_navy
+		icon = GFX_goal_generic_oil_refinery
 		x = 0
 		y = 1
 		relative_position_id = HAU_EXP_naval_infrastructure
-		cost = 5.00
+		cost = 6.00
 		prerequisite = { focus = HAU_EXP_naval_infrastructure }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_center"
+			add_ideas = HAU_EXP_infra_center_idea
+			if = {
+				limit = {
+					659 = { is_controlled_by = ROOT }
+				}
+				659 = {
+					add_resource = {
+						type = steel
+						amount = 4
+					}
+					add_resource = {
+						type = chromium
+						amount = 2
+					}
+					if = {
+						limit = {
+							free_building_slots = {
+								building = fuel_silo
+								size > 1
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = fuel_silo
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
 
 	shared_focus = {
 		id = HAU_EXP_naval_infra_right
-		icon = GFX_goal_generic_build_navy
+		icon = GFX_goal_generic_fortify_city
 		x = 2
 		y = 1
 		relative_position_id = HAU_EXP_naval_infrastructure
-		cost = 5.00
+		cost = 6.00
 		prerequisite = { focus = HAU_EXP_naval_infrastructure }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_right"
+			add_ideas = HAU_EXP_infra_right_idea
+			if = {
+				limit = { 659 = { is_controlled_by = ROOT } }
+				659 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 7463
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { 658 = { is_controlled_by = ROOT } }
+				658 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 10522
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { 660 = { is_controlled_by = ROOT } }
+				660 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = HAU_EXP_naval_infra_right
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
@@ -3284,18 +3448,44 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = HAU_EXP_naval_infra_center
-		cost = 5.00
+		cost = 10.00
 		prerequisite = { focus = HAU_EXP_naval_infra_left }
 		prerequisite = { focus = HAU_EXP_naval_infra_center }
 		prerequisite = { focus = HAU_EXP_naval_infra_right }
 
 		ai_will_do = {
-			factor = 1
+			factor = 50
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_naval_infra_capstone"
+			remove_ideas = HAU_EXP_island_drydocks_idea
+			remove_ideas = HAU_EXP_infra_left_idea
+			remove_ideas = HAU_EXP_infra_center_idea
+			remove_ideas = HAU_EXP_infra_right_idea
+			add_ideas = HAU_EXP_grand_maritime_complex_idea
+			if = {
+				limit = {
+					659 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				659 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			unlock_decision_tooltip = HAU_EXP_modernize_island_slipways
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
@@ -3366,8 +3556,8 @@ focus_tree = {
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_1
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_sturmfalke_naval_fighters
+		icon = GFX_goal_generic_air_fighter2
 		x = -1
 		y = 1
 		relative_position_id = HAU_naval_aviation
@@ -3375,17 +3565,41 @@ focus_tree = {
 		prerequisite = { focus = HAU_naval_aviation }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_1"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_sturmfalke_naval_fighters"
+			air_experience = 25
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = HAU_EXP_sturmfalke_naval_fighters
+					bonus = 0.75
+					uses = 1
+					category = light_air
+				}
+				add_tech_bonus = {
+					name = HAU_EXP_sturmfalke_naval_fighters
+					bonus = 0.75
+					uses = 1
+					category = cat_air_guns
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = HAU_EXP_sturmfalke_naval_fighters
+					bonus = 1.0
+					uses = 1
+					category = cv_fighter
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_2
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_seeadler_torpedo_wings
+		icon = GFX_goal_generic_air_naval_bomber
 		x = 1
 		y = 1
 		relative_position_id = HAU_naval_aviation
@@ -3393,104 +3607,271 @@ focus_tree = {
 		prerequisite = { focus = HAU_naval_aviation }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_2"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_seeadler_torpedo_wings"
+			air_experience = 25
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = HAU_EXP_seeadler_torpedo_wings
+					bonus = 0.75
+					uses = 1
+					category = naval_air
+				}
+				add_tech_bonus = {
+					name = HAU_EXP_seeadler_torpedo_wings
+					bonus = 0.75
+					uses = 1
+					category = cat_torpedoes
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = HAU_EXP_seeadler_torpedo_wings
+					bonus = 1.0
+					uses = 1
+					category = cv_naval_bomber
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_3
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_converted_raider_decks
+		icon = GFX_goal_generic_navy_carrier
 		x = 1
 		y = 1
-		relative_position_id = HAU_EXP_carrier_placeholder_1
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_1 }
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_2 }
+		relative_position_id = HAU_EXP_sturmfalke_naval_fighters
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_sturmfalke_naval_fighters }
+		prerequisite = { focus = HAU_EXP_seeadler_torpedo_wings }
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_3"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_converted_raider_decks"
+			add_ideas = HAU_EXP_carrier_program_idea_1
+			if = {
+				limit = {
+					659 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				659 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_carrier } }
+					hidden_effect = { set_technology = { early_ship_hull_carrier = 1 } }
+				}
+				create_equipment_variant = {
+					name = "Freibeuter-Träger Class"
+					type = ship_hull_carrier_conversion_ca
+					parent_version = 0
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = cruiser_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
+						mid_1_custom_slot = ship_deck_space
+					}
+				}
+				custom_effect_tooltip = HAU_EXP_freibeuter_carrier_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_freibeuter_carrier_mtg"
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_tech = early_carrier } }
+					set_technology = { early_carrier = 1 }
+				}
+				create_equipment_variant = {
+					name = "Freibeuter-Träger Class"
+					type = carrier_1
+					upgrades = { ship_deckspace_upgrade = 1 ship_engine_upgrade = 1 }
+				}
+				custom_effect_tooltip = HAU_EXP_freibeuter_carrier_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_freibeuter_carrier_legacy"
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_4
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_haukhamn_flight_school
+		icon = GFX_goal_generic_air_doctrine
 		x = 0
 		y = 1
-		relative_position_id = HAU_EXP_carrier_placeholder_3
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_3 }
+		relative_position_id = HAU_EXP_converted_raider_decks
+		cost = 6.00
+		prerequisite = { focus = HAU_EXP_converted_raider_decks }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_4"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_haukhamn_flight_school"
+			navy_experience = 25
+			air_experience = 25
+			swap_ideas = {
+				remove_idea = HAU_EXP_carrier_program_idea_1
+				add_idea = HAU_EXP_carrier_program_idea_2
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.5
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_5
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_long_range_naval_recon
+		icon = GFX_goal_generic_radar
 		x = -1
 		y = 1
-		relative_position_id = HAU_EXP_carrier_placeholder_4
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_4 }
+		relative_position_id = HAU_EXP_haukhamn_flight_school
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_haukhamn_flight_school }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_5"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_long_range_naval_recon"
+			add_tech_bonus = {
+				name = HAU_EXP_long_range_naval_recon
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				HAU_naval_raiding_probability_var = 5
+				tooltip = HAU_naval_raiding_effectiveness_tt
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_6
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_graf_meyer_class
+		icon = GFX_goal_generic_navy_carrier
 		x = 1
 		y = 1
-		relative_position_id = HAU_EXP_carrier_placeholder_4
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_4 }
+		relative_position_id = HAU_EXP_haukhamn_flight_school
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_haukhamn_flight_school }
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_6"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_graf_meyer_class"
+			navy_experience = 50
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_carrier } }
+					hidden_effect = { set_technology = { basic_ship_hull_carrier = 1 } }
+				}
+				create_equipment_variant = {
+					name = "Graf Meyer Class"
+					type = ship_hull_carrier_1
+					parent_version = 0
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_deck_space
+					}
+				}
+				custom_effect_tooltip = HAU_EXP_graf_meyer_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_graf_meyer_mtg"
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_tech = early_carrier } }
+					set_technology = { early_carrier = 1 }
+				}
+				create_equipment_variant = {
+					name = "Graf Meyer Class"
+					type = carrier_1
+					upgrades = { ship_deckspace_upgrade = 2 ship_engine_upgrade = 2 }
+				}
+				custom_effect_tooltip = HAU_EXP_graf_meyer_spawn_tt
+				hidden_effect = {
+					load_oob = "HAU_EXP_graf_meyer_legacy"
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_carrier_placeholder_7
+		id = HAU_EXP_corsairs_of_sky_and_sea
 		icon = GFX_goal_generic_build_navy
 		x = 0
 		y = 2
-		relative_position_id = HAU_EXP_carrier_placeholder_4
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_5 }
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_6 }
+		relative_position_id = HAU_EXP_haukhamn_flight_school
+		cost = 10.00
+		prerequisite = { focus = HAU_EXP_long_range_naval_recon }
+		prerequisite = { focus = HAU_EXP_graf_meyer_class }
 
 		ai_will_do = {
-			factor = 1
+			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_7"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_corsairs_of_sky_and_sea"
+			add_war_support = 0.05
+			swap_ideas = {
+				remove_idea = HAU_EXP_carrier_program_idea_2
+				add_idea = HAU_EXP_corsairs_of_sky_and_sea_idea
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				HAU_naval_raiding_probability_var = 5
+				tooltip = HAU_naval_raiding_effectiveness_tt
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
@@ -3632,8 +4013,8 @@ focus_tree = {
 	}
 
 	shared_focus = {
-		id = HAU_EXP_marine_placeholder_1
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_elite_marineinfanterist
+		icon = GFX_marinefocus
 		x = -1
 		y = 1
 		relative_position_id = HAU_transport_craft
@@ -3641,17 +4022,25 @@ focus_tree = {
 		prerequisite = { focus = HAU_transport_craft }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_1"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_elite_marineinfanterist"
+			army_experience = 25
+			add_ideas = HAU_EXP_marine_program_left_idea
+			add_tech_bonus = {
+				name = HAU_EXP_elite_marineinfanterist
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_marine_placeholder_2
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_advanced_landungsboot
+		icon = GFX_goal_generic_amphibious_assault
 		x = 1
 		y = 1
 		relative_position_id = HAU_transport_craft
@@ -3659,67 +4048,116 @@ focus_tree = {
 		prerequisite = { focus = HAU_transport_craft }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_2"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_advanced_landungsboot"
+			navy_experience = 25
+			add_ideas = HAU_EXP_marine_program_right_idea
+			add_tech_bonus = {
+				name = HAU_EXP_advanced_landungsboot
+				bonus = 1.0
+				uses = 1
+				technology = mtg_transport
+				technology = mtg_landing_craft
+				technology = mtg_tank_landing_craft
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				HAU_naval_raiding_probability_var = 5
+				tooltip = HAU_naval_raiding_effectiveness_tt
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_marine_placeholder_3
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_expeditionary_marine_corps
+		icon = GFX_marinefocus
 		x = 0
 		y = 1
-		relative_position_id = HAU_EXP_marine_placeholder_1
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_marine_placeholder_1 }
+		relative_position_id = HAU_EXP_elite_marineinfanterist
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_elite_marineinfanterist }
+		available = {
+			659 = { is_controlled_by = ROOT }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_3"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_expeditionary_marine_corps"
+			swap_ideas = {
+				remove_idea = HAU_EXP_marine_program_left_idea
+				add_idea = HAU_EXP_marine_program_left_idea_2
+			}
+			if = {
+				limit = { NOT = { has_tech = marines } }
+				hidden_effect = { set_technology = { marines = 1 } }
+			}
+			custom_effect_tooltip = HAU_EXP_marine_corps_spawn_tt
+			hidden_effect = {
+				load_oob = "HAU_EXP_marine_corps"
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_MANPOWER }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_marine_placeholder_4
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_amphibious_armored_corps
+		icon = GFX_goal_generic_army_tanks
 		x = 0
 		y = 1
-		relative_position_id = HAU_EXP_marine_placeholder_2
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_marine_placeholder_2 }
+		relative_position_id = HAU_EXP_advanced_landungsboot
+		cost = 8.00
+		prerequisite = { focus = HAU_EXP_advanced_landungsboot }
 
 		ai_will_do = {
-			factor = 1
+			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_4"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_amphibious_armored_corps"
+			swap_ideas = {
+				remove_idea = HAU_EXP_marine_program_right_idea
+				add_idea = HAU_EXP_marine_program_right_idea_2
+			}
+			add_tech_bonus = {
+				name = HAU_EXP_amphibious_armored_corps
+				bonus = 1.0
+				uses = 1
+				category = tp_tech
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 
 	shared_focus = {
-		id = HAU_EXP_marine_placeholder_5
-		icon = GFX_goal_generic_build_navy
+		id = HAU_EXP_from_sea_to_shore
+		icon = GFX_goal_generic_amphibious_assault
 		x = 1
 		y = 1
-		relative_position_id = HAU_EXP_marine_placeholder_3
-		cost = 5.00
-		prerequisite = { focus = HAU_EXP_marine_placeholder_3 }
-		prerequisite = { focus = HAU_EXP_marine_placeholder_4 }
+		relative_position_id = HAU_EXP_expeditionary_marine_corps
+		cost = 10.00
+		prerequisite = { focus = HAU_EXP_expeditionary_marine_corps }
+		prerequisite = { focus = HAU_EXP_amphibious_armored_corps }
 
 		ai_will_do = {
-			factor = 1
+			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_marine_placeholder_5"
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_from_sea_to_shore"
+			add_war_support = 0.05
+			remove_ideas = HAU_EXP_marine_program_left_idea_2
+			remove_ideas = HAU_EXP_marine_program_right_idea_2
+			add_ideas = HAU_EXP_from_sea_to_shore_idea
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				HAU_naval_raiding_probability_var = 5
+				tooltip = HAU_naval_raiding_effectiveness_tt
+			}
 		}
-		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_NAVY_BONUS }
 	}
 
 	shared_focus = {
@@ -4415,10 +4853,10 @@ focus_tree = {
 		prerequisite = {
 			focus = HAU_EXP_sovereign_of_the_seas
 			focus = HAU_a_grand_flagship
-			focus = HAU_EXP_armada_of_stolen_steel
+			focus = HAU_EXP_grey_albatross_returns
 		}
-		prerequisite = { focus = HAU_EXP_carrier_placeholder_7 }
-		prerequisite = { focus = HAU_EXP_marine_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_corsairs_of_sky_and_sea }
+		prerequisite = { focus = HAU_EXP_from_sea_to_shore }
 		prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
 		prerequisite = {
 			focus = HAU_EXP_silent_hunters
@@ -4430,10 +4868,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_loot_the_ships"
-			add_ideas = HAU_piracy_idea
+			navy_experience = 75
+			add_war_support = 0.05
+			add_ideas = HAU_EXP_masters_of_the_high_seas
+			add_to_variable = {
+				loot = 10
+				tooltip = HAU_EXP_gain_10_loot_tt
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_to_variable = {
-				HAU_naval_raiding_probability_var = 10
+				HAU_naval_raiding_probability_var = 20
 				tooltip = HAU_naval_raiding_effectiveness_tt
 			}
 		}

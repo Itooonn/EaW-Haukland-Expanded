@@ -57,7 +57,9 @@ country_event = {
 		if = { limit = { has_country_flag = HAU_EXP_repeat_battleship } add_to_variable = { loot = 4 } }
 		if = { limit = { has_country_flag = HAU_EXP_mode_legendary } add_to_variable = { loot = 15 } add_political_power = 75 }
 		else_if = { limit = { OR = { has_country_flag = HAU_EXP_mode_battlecruiser has_country_flag = HAU_EXP_mode_heavy_cruiser } } add_to_variable = { loot = 3 } }
+		set_country_flag = HAU_EXP_first_heist_done
 		set_country_flag = { flag = HAU_EXP_heist_cooldown days = 30 value = 1 }
+		activate_mission = HAU_EXP_heist_short_cooldown_timer
 		HAU_EXP_clear_operation_flags = yes
 		HAU_EXP_update_heist_odds = yes
 	}
@@ -99,7 +101,9 @@ country_event = {
 		if = { limit = { has_country_flag = HAU_EXP_repeat_battleship } add_to_variable = { loot = 4 } }
 		if = { limit = { has_country_flag = HAU_EXP_mode_legendary } add_to_variable = { loot = 15 } add_political_power = 75 }
 		else_if = { limit = { OR = { has_country_flag = HAU_EXP_mode_battlecruiser has_country_flag = HAU_EXP_mode_heavy_cruiser } } add_to_variable = { loot = 3 } }
+		set_country_flag = HAU_EXP_first_heist_done
 		set_country_flag = { flag = HAU_EXP_heist_cooldown days = 30 value = 1 }
+		activate_mission = HAU_EXP_heist_short_cooldown_timer
 		HAU_EXP_clear_operation_flags = yes
 		HAU_EXP_update_heist_odds = yes
 	}
@@ -127,13 +131,17 @@ country_event = {
 			if = { limit = { has_country_flag = HAU_EXP_repeat_battleship } add_to_variable = { loot = 4 } }
 			if = { limit = { has_country_flag = HAU_EXP_mode_legendary } add_to_variable = { loot = 15 } add_political_power = 75 }
 			else_if = { limit = { OR = { has_country_flag = HAU_EXP_mode_battlecruiser has_country_flag = HAU_EXP_mode_heavy_cruiser } } add_to_variable = { loot = 3 } }
+			set_country_flag = HAU_EXP_first_heist_done
 			set_country_flag = { flag = HAU_EXP_heist_cooldown days = 30 value = 1 }
+			activate_mission = HAU_EXP_heist_short_cooldown_timer
 			HAU_EXP_clear_operation_flags = yes
 			HAU_EXP_update_heist_odds = yes
 		}
 		else = {
 			HAU_EXP_update_heist_odds = yes
+			set_country_flag = HAU_EXP_first_heist_done
 			set_country_flag = { flag = HAU_EXP_heist_cooldown days = 180 value = 1 }
+			activate_mission = HAU_EXP_heist_cooldown_timer
 			set_temp_variable_to_random = { var = heist_roll min = 0 max = 100 integer = yes }
 			if = {
 				limit = { check_variable = { heist_roll < HAU_EXP_preview_success } }

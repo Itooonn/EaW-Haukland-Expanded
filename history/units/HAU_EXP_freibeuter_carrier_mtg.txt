@@ -1,0 +1,11 @@
+units = {
+	fleet = {
+		name = "Freibeuter-Träger Geschwader"
+		naval_base = 7463
+		task_force = {
+			name = "Freibeuter-Träger Geschwader"
+			location = 7463
+			ship = { name = "KMS Freibeuter-Träger" definition = carrier equipment = { ship_hull_carrier_conversion_ca = { amount = 1 owner = HAU version_name = "Freibeuter-Träger Class" } } }
+		}
+	}
+}

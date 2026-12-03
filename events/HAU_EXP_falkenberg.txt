@@ -1,0 +1,43 @@
+add_namespace = hau_exp
+
+country_event = {
+	id = hau_exp.3301
+	title = hau_exp.3301.t
+	desc = hau_exp.3301.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			generate_character = {
+				token_base = HAU_EXP_isen_falkenberg
+				name = HAU_EXP_isen_falkenberg
+			}
+			if = {
+				limit = { has_character = HAU_EXP_isen_falkenberg }
+				set_portraits = {
+					character = HAU_EXP_isen_falkenberg
+					army = {
+						large = "gfx/leaders/HAU/Isen_Falkenberg.png"
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = hau_exp.3301.a
+		add_naval_commander_role = {
+			character = HAU_EXP_isen_falkenberg
+			desc = HAU_EXP_isen_falkenberg_desc
+			traits = { superior_tactician air_controller bold the_grey_albatross griffon_race_trait }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			maneuvering_skill = 5
+			coordination_skill = 4
+		}
+		navy_experience = 25
+		add_political_power = 50
+	}
+}
