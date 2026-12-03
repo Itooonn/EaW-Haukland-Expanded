@@ -1,14 +1,18 @@
 # Call in the foreign owner's country scope after resolution and eligibility checks.
 HAU_EXP_transfer_heist_battleship = {
-	transfer_ship = { type = battleship target = HAU }
+	destroy_ships = { type = ship_hull_heavy count = 1 }
 }
 
 HAU_EXP_transfer_heist_heavy_cruiser = {
-	transfer_ship = { type = heavy_cruiser target = HAU }
+	destroy_ships = { type = ship_hull_cruiser count = 1 }
 }
 
 HAU_EXP_transfer_heist_battlecruiser = {
-	transfer_ship = { type = battle_cruiser target = HAU }
+	destroy_ships = { type = ship_hull_heavy count = 1 }
+}
+
+HAU_EXP_transfer_heist_shbb = {
+	destroy_ships = { type = ship_hull_heavy count = 1 }
 }
 
 HAU_EXP_sync_heat_spirit = {
@@ -81,10 +85,6 @@ HAU_EXP_update_heist_odds = {
 
 HAU_EXP_clear_operation_flags = {
 	clr_country_flag = HAU_EXP_crew_at_sea
-	clr_country_flag = HAU_EXP_mode_legendary
-	clr_country_flag = HAU_EXP_mode_heavy_cruiser
-	clr_country_flag = HAU_EXP_mode_battlecruiser
-	clr_country_flag = HAU_EXP_repeat_battleship
 	clr_country_flag = HAU_EXP_approach_infiltration
 	clr_country_flag = HAU_EXP_approach_mutiny
 	clr_country_flag = HAU_EXP_approach_highseas
@@ -92,6 +92,10 @@ HAU_EXP_clear_operation_flags = {
 	set_variable = { HAU_EXP_op_clean_mod = 0 }
 	if = {
 		limit = { NOT = { has_country_flag = HAU_EXP_restoring } }
+		clr_country_flag = HAU_EXP_mode_legendary
+		clr_country_flag = HAU_EXP_mode_heavy_cruiser
+		clr_country_flag = HAU_EXP_mode_battlecruiser
+		clr_country_flag = HAU_EXP_repeat_battleship
 		clr_country_flag = HAU_EXP_target_selected
 		clear_global_event_target = HAU_EXP_heist_target
 	}
@@ -113,36 +117,36 @@ HAU_EXP_deliver_prize = {
 	if = {
 		limit = { has_country_flag = HAU_EXP_mode_heavy_cruiser }
 		set_variable = { HAU_EXP_last_stolen_class = 1 }
+		HAU_EXP_capture_target_blueprint = yes
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_heavy_cruiser = yes }
 	}
 	else_if = {
 		limit = { has_country_flag = HAU_EXP_mode_battlecruiser }
 		set_variable = { HAU_EXP_last_stolen_class = 2 }
+		HAU_EXP_capture_target_blueprint = yes
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battlecruiser = yes }
 	}
 	else_if = {
-		limit = {
-			OR = {
-				has_country_flag = HAU_EXP_mode_legendary
-				event_target:HAU_EXP_heist_target = { has_navy_size = { size > 0 unit = battleship } }
-			}
-		}
-		if = {
-			limit = { has_country_flag = HAU_EXP_mode_legendary }
-			set_variable = { HAU_EXP_last_stolen_class = 4 }
-		}
-		else = {
-			set_variable = { HAU_EXP_last_stolen_class = 3 }
-		}
+		limit = { has_country_flag = HAU_EXP_mode_legendary }
+		set_variable = { HAU_EXP_last_stolen_class = 4 }
+		HAU_EXP_capture_target_blueprint = yes
+		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_shbb = yes }
+	}
+	else_if = {
+		limit = { event_target:HAU_EXP_heist_target = { has_navy_size = { size > 0 unit = battleship } } }
+		set_variable = { HAU_EXP_last_stolen_class = 3 }
+		HAU_EXP_capture_target_blueprint = yes
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battleship = yes }
 	}
 	else_if = {
 		limit = { event_target:HAU_EXP_heist_target = { has_navy_size = { size > 0 unit = battle_cruiser } } }
 		set_variable = { HAU_EXP_last_stolen_class = 2 }
+		HAU_EXP_capture_target_blueprint = yes
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_battlecruiser = yes }
 	}
 	else = {
 		set_variable = { HAU_EXP_last_stolen_class = 1 }
+		HAU_EXP_capture_target_blueprint = yes
 		event_target:HAU_EXP_heist_target = { HAU_EXP_transfer_heist_heavy_cruiser = yes }
 	}
 
@@ -157,11 +161,8 @@ HAU_EXP_deliver_prize = {
 		}
 		country_event = { id = hau_heist.11 }
 	}
-	if = {
-		limit = { NOT = { has_country_flag = HAU_EXP_restoring } }
-		navy_experience = 75
-		add_war_support = 0.1
-	}
+	navy_experience = 75
+	add_war_support = 0.1
 	if = {
 		limit = { has_country_flag = HAU_EXP_approach_highseas }
 		navy_experience = 25
@@ -169,15 +170,26 @@ HAU_EXP_deliver_prize = {
 	clr_country_flag = HAU_EXP_repeat_battleship
 	set_country_flag = HAU_EXP_heist_won
 	add_to_variable = { HAU_EXP_heist_acquisitions = 1 }
+
 	if = {
+		limit = { NOT = { has_completed_focus = HAU_EXP_rechristen_the_prize } }
+		HAU_EXP_spawn_raw_prize = yes
+		country_event = { id = hau_heist.2 }
+	}
+	else_if = {
 		limit = { has_country_flag = HAU_EXP_mode_legendary }
+		HAU_EXP_create_stolen_variant = yes
 		set_country_flag = HAU_EXP_legendary_won
 		country_event = { id = hau_heist.6 }
 	}
+	else = {
+		HAU_EXP_create_stolen_variant = yes
+		country_event = { id = hau_heist.2 }
+	}
+
 	event_target:HAU_EXP_heist_target = {
 		set_country_flag = { flag = HAU_EXP_harbor_on_alert days = 365 value = 1 }
 		country_event = { id = hau_heist.7 }
 	}
-	country_event = { id = hau_heist.2 }
 	news_event = { id = hau_heist.9 }
 }

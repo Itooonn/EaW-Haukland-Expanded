@@ -1,0 +1,3827 @@
+# Auto-generated blueprint matching and prize spawning effects for v0.3.3 Grand Heist
+HAU_EXP_capture_target_blueprint = {
+	# Inspect event_target:HAU_EXP_heist_target researched hull & gun tech levels.
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 4 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = semi_modern_ship_hull_super_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = modern_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = semi_modern_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = advanced_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = early_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 0 } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = modern_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = semi_modern_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = advanced_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_ship_hull_heavy } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		else = {
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = modern_ship_hull_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = semi_modern_ship_hull_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = advanced_ship_hull_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_ship_hull_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_ship_hull_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = advanced_heavy_battery } } set_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+		else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_heavy_battery } } set_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+		else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_heavy_battery } } set_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+		else = { set_variable = { HAU_EXP_stolen_gun_tier = 1 } }
+	}
+	else = {
+		if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 4 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = heavy_battleship2 } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { OR = { has_tech = modern_battleship has_tech = semi_modern_battleship } } } set_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = advanced_battleship } } set_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_battleship } } set_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_battleship } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+			if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_battlecruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+		else = {
+			if = { limit = { event_target:HAU_EXP_heist_target = { OR = { has_tech = advanced_heavy_cruiser has_tech = semi_modern_heavy_cruiser has_tech = modern_heavy_cruiser } } } set_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = improved_heavy_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			else_if = { limit = { event_target:HAU_EXP_heist_target = { has_tech = basic_heavy_cruiser } } set_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			else = { set_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+		}
+	}
+}
+
+HAU_EXP_create_stolen_variant = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 4 } }
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				if = {
+					limit = { NOT = { check_variable = { HAU_EXP_stolen_gun_tier < 4 } } }
+					create_equipment_variant = {
+						name = "Captured Leviathan"
+						type = ship_hull_super_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_shbb_2
+							front_1_custom_slot = ship_super_heavy_battery_2
+							front_2_custom_slot = ship_super_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = dp_ship_secondaries_6
+							mid_3_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_super_heavy_battery_2
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Leviathan"
+						type = ship_hull_super_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_shbb_2
+							front_1_custom_slot = ship_super_heavy_battery_1
+							front_2_custom_slot = ship_super_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = dp_ship_secondaries_6
+							mid_3_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_super_heavy_battery_1
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { check_variable = { HAU_EXP_stolen_gun_tier < 4 } } }
+					create_equipment_variant = {
+						name = "Captured Leviathan"
+						type = ship_hull_super_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_shbb
+							front_1_custom_slot = ship_super_heavy_battery_2
+							front_2_custom_slot = ship_super_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = dp_ship_secondaries_3
+							mid_3_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_super_heavy_battery_2
+							rear_2_custom_slot = ship_anti_air_3
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Leviathan"
+						type = ship_hull_super_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_shbb
+							front_1_custom_slot = ship_super_heavy_battery_1
+							front_2_custom_slot = ship_super_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = dp_ship_secondaries_3
+							mid_3_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_super_heavy_battery_1
+							rear_2_custom_slot = ship_anti_air_3
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bb_5
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bb_5
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bb_5
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bb_5
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bb_4
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bb_4
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bb_4
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bb_4
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bb_3
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bb_3
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bb_3
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bb_3
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_1
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_pre_dreadnought
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_anti_air_1
+							mid_1_custom_slot = ship_secondaries_1
+							rear_1_custom_slot = ship_anti_air_1
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_pre_dreadnought
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_anti_air_1
+							mid_1_custom_slot = ship_secondaries_1
+							rear_1_custom_slot = ship_anti_air_1
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_pre_dreadnought
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_anti_air_1
+							mid_1_custom_slot = ship_secondaries_1
+							rear_1_custom_slot = ship_anti_air_1
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battleship"
+						type = ship_hull_pre_dreadnought
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bb_1
+							front_1_custom_slot = ship_anti_air_1
+							mid_1_custom_slot = ship_secondaries_1
+							rear_1_custom_slot = ship_anti_air_1
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bc_5
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bc_5
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bc_5
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = heavy_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_bc_5
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_6
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bc_4
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bc_4
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bc_4
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = heavy_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_bc_4
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bc_3
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bc_3
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bc_3
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = heavy_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_bc_3
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_4
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bc_2
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_4
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bc_2
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_3
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bc_2
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_2
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_bc_2
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_heavy_battery_1
+							mid_3_custom_slot = dp_ship_secondaries_3
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_heavy_battery_1
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_4
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_2
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Battlecruiser"
+						type = ship_hull_heavy_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_bc_1
+							front_1_custom_slot = ship_heavy_battery_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_heavy_battery_1
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = cruiser_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_cruiser_6
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_medium_battery_4
+							front_1_custom_slot = ship_medium_battery_4
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = cruiser_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_cruiser_6
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_medium_battery_3
+							front_1_custom_slot = ship_medium_battery_3
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = cruiser_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_cruiser_6
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_medium_battery_2
+							front_1_custom_slot = ship_medium_battery_2
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_6
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_6
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_6
+							fixed_ship_radar_slot = ship_radar_6
+							fixed_ship_engine_slot = cruiser_ship_engine_6
+							fixed_ship_secondaries_slot = dp_ship_secondaries_6
+							fixed_ship_armor_slot = ship_armor_cruiser_6
+							mid_1_custom_slot = dp_ship_secondaries_6
+							mid_2_custom_slot = ship_anti_air_6
+							rear_1_custom_slot = ship_medium_battery_1
+							front_1_custom_slot = ship_medium_battery_1
+							rear_2_custom_slot = ship_anti_air_6
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = cruiser_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_cruiser_5
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_medium_battery_4
+							front_1_custom_slot = ship_medium_battery_4
+							rear_2_custom_slot = ship_anti_air_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = cruiser_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_cruiser_5
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_medium_battery_3
+							front_1_custom_slot = ship_medium_battery_3
+							rear_2_custom_slot = ship_anti_air_5
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = cruiser_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_cruiser_5
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_medium_battery_2
+							front_1_custom_slot = ship_medium_battery_2
+							rear_2_custom_slot = ship_anti_air_5
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_5
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_5
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_5
+							fixed_ship_radar_slot = ship_radar_5
+							fixed_ship_engine_slot = cruiser_ship_engine_5
+							fixed_ship_secondaries_slot = dp_ship_secondaries_5
+							fixed_ship_armor_slot = ship_armor_cruiser_5
+							mid_1_custom_slot = dp_ship_secondaries_5
+							mid_2_custom_slot = ship_anti_air_5
+							rear_1_custom_slot = ship_medium_battery_1
+							front_1_custom_slot = ship_medium_battery_1
+							rear_2_custom_slot = ship_anti_air_5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = cruiser_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_medium_battery_4
+							front_1_custom_slot = ship_medium_battery_4
+							rear_2_custom_slot = ship_anti_air_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = cruiser_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_medium_battery_3
+							front_1_custom_slot = ship_medium_battery_3
+							rear_2_custom_slot = ship_anti_air_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = cruiser_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_medium_battery_2
+							front_1_custom_slot = ship_medium_battery_2
+							rear_2_custom_slot = ship_anti_air_4
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_4
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_4
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = cruiser_ship_engine_4
+							fixed_ship_secondaries_slot = dp_ship_secondaries_4
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							mid_1_custom_slot = dp_ship_secondaries_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_medium_battery_1
+							front_1_custom_slot = ship_medium_battery_1
+							rear_2_custom_slot = ship_anti_air_4
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_medium_battery_4
+							front_1_custom_slot = ship_medium_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_medium_battery_3
+							front_1_custom_slot = ship_medium_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_medium_battery_2
+							front_1_custom_slot = ship_medium_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_3
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_3
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_3
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = ship_anti_air_3
+							rear_1_custom_slot = ship_medium_battery_1
+							front_1_custom_slot = ship_medium_battery_1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_cruiser_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_medium_battery_4
+							front_1_custom_slot = ship_medium_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_cruiser_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_medium_battery_3
+							front_1_custom_slot = ship_medium_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_cruiser_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_medium_battery_2
+							front_1_custom_slot = ship_medium_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_2
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_cruiser_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_medium_battery_1
+							front_1_custom_slot = ship_medium_battery_1
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 4 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = cruiser_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_medium_battery_4
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 3 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = cruiser_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_medium_battery_3
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_gun_tier = 2 } }
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = cruiser_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_medium_battery_2
+						}
+					}
+				}
+				else = {
+					create_equipment_variant = {
+						name = "Captured Heavy Cruiser"
+						type = ship_hull_cruiser_1
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_medium_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = cruiser_ship_engine_1
+							fixed_ship_secondaries_slot = ship_secondaries_1
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							mid_1_custom_slot = ship_secondaries_1
+							mid_2_custom_slot = ship_anti_air_1
+							rear_1_custom_slot = ship_medium_battery_1
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 4 } }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_equipment_variant = { name = "Captured Leviathan" type = SH_battleship_2 allow_without_tech = yes } }
+			else = { create_equipment_variant = { name = "Captured Leviathan" type = SH_battleship_1 allow_without_tech = yes } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+				create_equipment_variant = { name = "Captured Battleship" type = modern_battleship allow_without_tech = yes }
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+				create_equipment_variant = { name = "Captured Battleship" type = battleship_4 allow_without_tech = yes }
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+				create_equipment_variant = { name = "Captured Battleship" type = battleship_3 allow_without_tech = yes }
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				create_equipment_variant = { name = "Captured Battleship" type = battleship_2 allow_without_tech = yes }
+			}
+			else = {
+				create_equipment_variant = { name = "Captured Battleship" type = battleship_1 allow_without_tech = yes }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_equipment_variant = { name = "Captured Battlecruiser" type = battle_cruiser_2 allow_without_tech = yes } }
+			else = { create_equipment_variant = { name = "Captured Battlecruiser" type = battle_cruiser_1 allow_without_tech = yes } }
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+				create_equipment_variant = { name = "Captured Heavy Cruiser" type = heavy_cruiser_4 allow_without_tech = yes }
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+				create_equipment_variant = { name = "Captured Heavy Cruiser" type = heavy_cruiser_3 allow_without_tech = yes }
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+				create_equipment_variant = { name = "Captured Heavy Cruiser" type = heavy_cruiser_2 allow_without_tech = yes }
+			}
+			else = {
+				create_equipment_variant = { name = "Captured Heavy Cruiser" type = heavy_cruiser_1 allow_without_tech = yes }
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_raw_prize = {
+	if = {
+		limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+		if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_6 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_6 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_6" }
+			else = { create_ship = { type = HAU_prize_bb_6 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_5 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_5 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_5" }
+			else = { create_ship = { type = HAU_prize_bb_5 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_4 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_4 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_4" }
+			else = { create_ship = { type = HAU_prize_bb_4 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_3 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_3 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_3" }
+			else = { create_ship = { type = HAU_prize_bb_3 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_2 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_2 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_2" }
+			else = { create_ship = { type = HAU_prize_bb_2 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_1 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_1 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_1" }
+			else = { create_ship = { type = HAU_prize_bb_1 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+		else = {
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_0 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bb_0 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bb_0" }
+			else = { create_ship = { type = HAU_prize_bb_0 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battleship" } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+		if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_6 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_6 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_6" }
+			else = { create_ship = { type = HAU_prize_bc_6 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_5 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_5 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_5" }
+			else = { create_ship = { type = HAU_prize_bc_5 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_4 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_4 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_4" }
+			else = { create_ship = { type = HAU_prize_bc_4 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_3 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_3 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_3" }
+			else = { create_ship = { type = HAU_prize_bc_3 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_2 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_2 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_2" }
+			else = { create_ship = { type = HAU_prize_bc_2 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+		else = {
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_1 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_bc_1 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_bc_1" }
+			else = { create_ship = { type = HAU_prize_bc_1 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Battlecruiser" } }
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_6 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_6 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_6" }
+			else = { create_ship = { type = HAU_prize_ca_6 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_5 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_5 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_5" }
+			else = { create_ship = { type = HAU_prize_ca_5 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_4 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_4 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_4" }
+			else = { create_ship = { type = HAU_prize_ca_4 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_3 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_3 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_3" }
+			else = { create_ship = { type = HAU_prize_ca_3 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+		else_if = {
+			limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_2 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_2 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_2" }
+			else = { create_ship = { type = HAU_prize_ca_2 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+		else = {
+			if = { limit = { has_dlc = "Man the Guns" } create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_1 allow_without_tech = yes modules = { } } }
+			else = { create_equipment_variant = { name = "Captured Prize" type = HAU_prize_ca_1 allow_without_tech = yes } }
+			if = { limit = { controls_province = 7463 } load_oob = "HAU_EXP_heist_raw_ca_1" }
+			else = { create_ship = { type = HAU_prize_ca_1 equipment_variant = "Captured Prize" creator = HAU name = "Captured Prize Cruiser" } }
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_krone = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_krone_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_krone_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_krone_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_krone_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_krone_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_krone_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_krone_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Gestohlene Krone" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_schwarz = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_schwarz_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_schwarz_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Schwarzkrone" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_teufel = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_teufel_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_teufel_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Seeteufel" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_piraten = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_piraten_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_piraten_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS König der Piraten" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_raeuber = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_raeuber_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_raeuber_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Meeresräuber" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_christened_erbe = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_2"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_1"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_mtg_bb_0"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_mtg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_6"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_mtg_ca_1"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_bb_5"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_bb_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_bb_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_bb_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_leg_bb_1"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_bc_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_leg_bc_1"
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_ca_4"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_ca_3"
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					load_oob = "HAU_EXP_heist_erbe_leg_ca_2"
+				}
+				else = {
+					load_oob = "HAU_EXP_heist_erbe_leg_ca_1"
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 1 } }
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = ship_hull_pre_dreadnought equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_heavy_6 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_heavy_5 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_heavy_4 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_heavy_3 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_heavy_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = ship_hull_heavy_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 6 } }
+					create_ship = { type = ship_hull_cruiser_6 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = ship_hull_cruiser_5 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = ship_hull_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = ship_hull_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 3 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 5 } }
+					create_ship = { type = modern_battleship equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = battleship_4 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = battleship_3 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battleship_2 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = battleship_1 equipment_variant = "Captured Battleship" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { HAU_EXP_last_stolen_class = 2 } }
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = battle_cruiser_2 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = battle_cruiser_1 equipment_variant = "Captured Battlecruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 4 } }
+					create_ship = { type = heavy_cruiser_4 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 3 } }
+					create_ship = { type = heavy_cruiser_3 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else_if = {
+					limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } }
+					create_ship = { type = heavy_cruiser_2 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+				else = {
+					create_ship = { type = heavy_cruiser_1 equipment_variant = "Captured Heavy Cruiser" creator = HAU name = "STS Unrechtmäßiger Erbe" }
+				}
+			}
+		}
+	}
+}
+
+HAU_EXP_spawn_legendary_weltenraeuber = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_weltenraeuber_mtg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_weltenraeuber_mtg_shbb_1" }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_weltenraeuber_leg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_weltenraeuber_leg_shbb_1" }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = ship_hull_super_heavy_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Weltenräuber" } }
+			else = { create_ship = { type = ship_hull_super_heavy_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Weltenräuber" } }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = SH_battleship_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Weltenräuber" } }
+			else = { create_ship = { type = SH_battleship_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Weltenräuber" } }
+		}
+	}
+}
+
+HAU_EXP_spawn_legendary_leviathan = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_leviathan_mtg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_leviathan_mtg_shbb_1" }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_leviathan_leg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_leviathan_leg_shbb_1" }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = ship_hull_super_heavy_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Leviathan" } }
+			else = { create_ship = { type = ship_hull_super_heavy_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Leviathan" } }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = SH_battleship_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Leviathan" } }
+			else = { create_ship = { type = SH_battleship_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Leviathan" } }
+		}
+	}
+}
+
+HAU_EXP_spawn_legendary_schattenkrone = {
+	HAU_EXP_create_stolen_variant = yes
+	if = {
+		limit = { controls_province = 7463 }
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_schattenkrone_mtg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_schattenkrone_mtg_shbb_1" }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } load_oob = "HAU_EXP_heist_schattenkrone_leg_shbb_2" }
+			else = { load_oob = "HAU_EXP_heist_schattenkrone_leg_shbb_1" }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = ship_hull_super_heavy_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Schattenkrone" } }
+			else = { create_ship = { type = ship_hull_super_heavy_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Schattenkrone" } }
+		}
+		else = {
+			if = { limit = { check_variable = { HAU_EXP_stolen_hull_tier = 2 } } create_ship = { type = SH_battleship_2 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Schattenkrone" } }
+			else = { create_ship = { type = SH_battleship_1 equipment_variant = "Captured Leviathan" creator = HAU name = "STS Schattenkrone" } }
+		}
+	}
+}
+
+HAU_EXP_rechristen_swap_krone = {
+	if = {
+		limit = { OR = { has_navy_size = { size > 0 archetype = HAU_prize_bb } has_navy_size = { size > 0 archetype = HAU_prize_bc } has_navy_size = { size > 0 archetype = HAU_prize_ca } } }
+		destroy_ships = { type = HAU_prize_bb count = all }
+		destroy_ships = { type = HAU_prize_bc count = all }
+		destroy_ships = { type = HAU_prize_ca count = all }
+		HAU_EXP_spawn_christened_krone = yes
+	}
+}
+HAU_EXP_rechristen_swap_schwarz = {
+	if = {
+		limit = { OR = { has_navy_size = { size > 0 archetype = HAU_prize_bb } has_navy_size = { size > 0 archetype = HAU_prize_bc } has_navy_size = { size > 0 archetype = HAU_prize_ca } } }
+		destroy_ships = { type = HAU_prize_bb count = all }
+		destroy_ships = { type = HAU_prize_bc count = all }
+		destroy_ships = { type = HAU_prize_ca count = all }
+		HAU_EXP_spawn_christened_schwarz = yes
+	}
+}
+HAU_EXP_rechristen_swap_teufel = {
+	if = {
+		limit = { OR = { has_navy_size = { size > 0 archetype = HAU_prize_bb } has_navy_size = { size > 0 archetype = HAU_prize_bc } has_navy_size = { size > 0 archetype = HAU_prize_ca } } }
+		destroy_ships = { type = HAU_prize_bb count = all }
+		destroy_ships = { type = HAU_prize_bc count = all }
+		destroy_ships = { type = HAU_prize_ca count = all }
+		HAU_EXP_spawn_christened_teufel = yes
+	}
+}

@@ -21,7 +21,11 @@ HAU_EXP_heist_legendary = {
 	exists = yes
 	NOT = { tag = HAU }
 	NOT = { has_war_with = HAU }
-	has_navy_size = { size > 0 unit = SH_battleship }
+	has_navy_size = { size > 0 unit = battleship }
+	OR = {
+		AND = { has_dlc = "Man the Guns" has_tech = ship_hull_super_heavy }
+		AND = { NOT = { has_dlc = "Man the Guns" } has_tech = heavy_battleship }
+	}
 }
 HAU_EXP_heist_heat_cold = {
 	check_variable = { HAU_EXP_heist_exposure < 30 }

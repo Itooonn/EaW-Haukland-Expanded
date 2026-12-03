@@ -10,11 +10,19 @@ ideas = {
 			removal_cost = -1
 			equipment_bonus = {
 				ship_hull_heavy = { build_cost_ic = -0.1 instant = yes }
+				ship_hull_cruiser = { build_cost_ic = -0.1 instant = yes }
 				ship_hull_carrier = { build_cost_ic = -0.1 instant = yes }
 				battleship_1 = { build_cost_ic = -0.1 instant = yes }
 				battleship_2 = { build_cost_ic = -0.1 instant = yes }
 				battleship_3 = { build_cost_ic = -0.1 instant = yes }
 				battleship_4 = { build_cost_ic = -0.1 instant = yes }
+				modern_battleship = { build_cost_ic = -0.1 instant = yes }
+				battle_cruiser_1 = { build_cost_ic = -0.1 instant = yes }
+				battle_cruiser_2 = { build_cost_ic = -0.1 instant = yes }
+				heavy_cruiser_1 = { build_cost_ic = -0.1 instant = yes }
+				heavy_cruiser_2 = { build_cost_ic = -0.1 instant = yes }
+				heavy_cruiser_3 = { build_cost_ic = -0.1 instant = yes }
+				heavy_cruiser_4 = { build_cost_ic = -0.1 instant = yes }
 				SH_battleship_1 = { build_cost_ic = -0.1 instant = yes }
 				SH_battleship_2 = { build_cost_ic = -0.1 instant = yes }
 			}

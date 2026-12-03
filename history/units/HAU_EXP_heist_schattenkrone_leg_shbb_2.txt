@@ -1,0 +1,11 @@
+units = {
+	fleet = {
+		name = "Grand Heist Prize Squadron"
+		naval_base = 7463
+		task_force = {
+			name = "Grand Heist Prize Squadron"
+			location = 7463
+			ship = { name = "STS Schattenkrone" definition = battleship start_experience_factor = 0 equipment = { SH_battleship_2 = { amount = 1 owner = HAU version_name = "Captured Leviathan" } } }
+		}
+	}
+}

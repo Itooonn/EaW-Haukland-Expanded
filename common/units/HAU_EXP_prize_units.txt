@@ -1,0 +1,46 @@
+sub_units = {
+	HAU_prize_battleship = {
+		sprite = battleship
+		map_icon_category = ship
+		priority = 9
+		active = yes
+		type = { capital_ship }
+		need = { HAU_prize_bb = 1 }
+
+		max_organisation = 50
+		supply_consumption = 0.56
+		critical_parts = { rudder_jammed destroyed_ammo_storage broken_propeller on_fire }
+		critical_part_damage_chance_mult = 1
+		hit_profile_mult = 1.0
+	}
+
+	HAU_prize_battle_cruiser = {
+		sprite = battle_cruiser
+		map_icon_category = ship
+		priority = 8
+		active = yes
+		type = { capital_ship }
+		need = { HAU_prize_bc = 1 }
+
+		max_organisation = 50
+		supply_consumption = 0.32
+		critical_parts = { rudder_jammed destroyed_ammo_storage broken_propeller on_fire }
+		critical_part_damage_chance_mult = 1
+		hit_profile_mult = 1.0
+	}
+
+	HAU_prize_heavy_cruiser = {
+		sprite = heavy_cruiser
+		map_icon_category = ship
+		priority = 6
+		active = yes
+		type = { capital_ship }
+		need = { HAU_prize_ca = 1 }
+
+		max_organisation = 40
+		supply_consumption = 0.24
+		critical_parts = { rudder_jammed destroyed_ammo_storage broken_propeller on_fire }
+		critical_part_damage_chance_mult = 1
+		hit_profile_mult = 1.0
+	}
+}

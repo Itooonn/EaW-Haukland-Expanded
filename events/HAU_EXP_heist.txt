@@ -188,7 +188,25 @@ country_event = {
 	desc = hau_heist.2.d
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
-	option = { name = hau_heist.2.a }
+	option = {
+		name = hau_heist.2.a
+		trigger = { NOT = { has_completed_focus = HAU_EXP_rechristen_the_prize } }
+	}
+	option = {
+		name = hau_heist.2.a_piraten
+		trigger = { has_completed_focus = HAU_EXP_rechristen_the_prize }
+		HAU_EXP_spawn_christened_piraten = yes
+	}
+	option = {
+		name = hau_heist.2.a_raeuber
+		trigger = { has_completed_focus = HAU_EXP_rechristen_the_prize }
+		HAU_EXP_spawn_christened_raeuber = yes
+	}
+	option = {
+		name = hau_heist.2.a_erbe
+		trigger = { has_completed_focus = HAU_EXP_rechristen_the_prize }
+		HAU_EXP_spawn_christened_erbe = yes
+	}
 }
 country_event = {
 	id = hau_heist.3
@@ -198,13 +216,57 @@ country_event = {
 	is_triggered_only = yes
 	option = { name = hau_heist.3.a }
 }
-country_event = { id = hau_heist.6 title = hau_heist.6.t desc = hau_heist.6.d is_triggered_only = yes option = { name = hau_heist.2.a add_ideas = HAU_EXP_legendary_pirates } }
+country_event = {
+	id = hau_heist.6
+	title = hau_heist.6.t
+	desc = hau_heist.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = hau_heist.6.a_weltenraeuber
+		add_ideas = HAU_EXP_legendary_pirates
+		HAU_EXP_spawn_legendary_weltenraeuber = yes
+	}
+	option = {
+		name = hau_heist.6.a_leviathan
+		add_ideas = HAU_EXP_legendary_pirates
+		HAU_EXP_spawn_legendary_leviathan = yes
+	}
+	option = {
+		name = hau_heist.6.a_schattenkrone
+		add_ideas = HAU_EXP_legendary_pirates
+		HAU_EXP_spawn_legendary_schattenkrone = yes
+	}
+}
 country_event = {
 	id = hau_heist.4
 	title = hau_heist.4.t
 	desc = hau_heist.4.d
+	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
-	option = { name = hau_heist.4.a }
+	option = {
+		name = hau_heist.4.a
+		trigger = { NOT = { check_variable = { loot < 3 } } }
+		add_to_variable = { loot = -3 }
+		if = {
+			limit = { HAU_EXP_prize_valid = yes }
+			HAU_EXP_deliver_prize = yes
+		}
+		clr_country_flag = HAU_EXP_restoring
+		HAU_EXP_clear_operation_flags = yes
+		HAU_EXP_update_heist_odds = yes
+	}
+	option = {
+		name = hau_heist.4.b
+		add_timed_idea = { idea = HAU_EXP_jury_rigged_refit days = 60 }
+		if = {
+			limit = { HAU_EXP_prize_valid = yes }
+			HAU_EXP_deliver_prize = yes
+		}
+		clr_country_flag = HAU_EXP_restoring
+		HAU_EXP_clear_operation_flags = yes
+		HAU_EXP_update_heist_odds = yes
+	}
 }
 country_event = {
 	id = hau_heist.7
@@ -276,8 +338,20 @@ country_event = {
 	id = hau_heist.10
 	title = hau_heist.10.t
 	desc = hau_heist.10.d
+	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
-	option = { name = hau_heist.10.a }
+	option = {
+		name = hau_heist.10.a
+		HAU_EXP_rechristen_swap_krone = yes
+	}
+	option = {
+		name = hau_heist.10.b
+		HAU_EXP_rechristen_swap_schwarz = yes
+	}
+	option = {
+		name = hau_heist.10.c
+		HAU_EXP_rechristen_swap_teufel = yes
+	}
 }
 country_event = {
 	id = hau_heist.11

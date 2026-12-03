@@ -1,0 +1,11 @@
+units = {
+	fleet = {
+		name = "Grand Heist Prize Squadron"
+		naval_base = 7463
+		task_force = {
+			name = "Grand Heist Prize Squadron"
+			location = 7463
+			ship = { name = "Captured Prize Cruiser" definition = HAU_prize_heavy_cruiser start_experience_factor = 0 equipment = { HAU_prize_ca_2 = { amount = 1 owner = HAU version_name = "Captured Prize" } } }
+		}
+	}
+}

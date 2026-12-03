@@ -1,0 +1,378 @@
+equipments = {
+	HAU_prize_bb = {
+		year = 993
+		can_be_produced = { always = no }
+		is_archetype = yes
+		is_buildable = no
+		type = capital_ship
+		group_by = archetype
+		priority = 1500
+		interface_category = interface_category_capital_ships
+
+		lg_armor_piercing = 10
+		lg_attack = 12
+		hg_armor_piercing = 35
+		hg_attack = 40
+		torpedo_attack = 0
+		sub_attack = 0
+		anti_air_attack = 8
+		armor_value = 30
+		surface_detection = 20
+		sub_detection = 1
+		surface_visibility = 20
+		naval_speed = 22
+		reliability = 0.85
+		naval_range = 3200
+		max_strength = 350
+		fuel_consumption = 60
+		build_cost_ic = 3200
+		resources = { steel = 3 }
+		manpower = 4000
+		naval_dominance_factor = 300
+	}
+
+	HAU_prize_bb_0 = {
+		year = 976
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 28
+		hg_attack = 32
+		armor_value = 24
+		naval_speed = 18
+		naval_range = 2500
+		max_strength = 300
+		manpower = 3200
+		naval_dominance_factor = 240
+	}
+
+	HAU_prize_bb_1 = {
+		year = 993
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 32
+		hg_attack = 36
+		armor_value = 28
+		naval_speed = 20
+		naval_range = 3000
+		max_strength = 325
+		manpower = 3800
+		naval_dominance_factor = 300
+	}
+
+	HAU_prize_bb_2 = {
+		year = 1007
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 38
+		hg_attack = 42
+		armor_value = 34
+		anti_air_attack = 12
+		naval_speed = 24
+		naval_range = 3500
+		max_strength = 370
+		manpower = 4300
+		naval_dominance_factor = 350
+	}
+
+	HAU_prize_bb_3 = {
+		year = 1011
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 44
+		hg_attack = 48
+		armor_value = 38
+		anti_air_attack = 16
+		naval_speed = 25
+		naval_range = 4000
+		max_strength = 400
+		manpower = 4650
+		naval_dominance_factor = 375
+	}
+
+	HAU_prize_bb_4 = {
+		year = 1015
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 50
+		hg_attack = 56
+		armor_value = 42
+		anti_air_attack = 20
+		naval_speed = 26
+		naval_range = 4500
+		max_strength = 450
+		manpower = 5000
+		naval_dominance_factor = 400
+	}
+
+	HAU_prize_bb_5 = {
+		year = 1019
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 56
+		hg_attack = 62
+		armor_value = 46
+		anti_air_attack = 24
+		naval_speed = 28
+		naval_range = 5000
+		max_strength = 500
+		manpower = 5000
+		naval_dominance_factor = 425
+	}
+
+	HAU_prize_bb_6 = {
+		year = 1023
+		archetype = HAU_prize_bb
+		priority = 1500
+		hg_armor_piercing = 62
+		hg_attack = 68
+		armor_value = 50
+		anti_air_attack = 28
+		naval_speed = 30
+		naval_range = 5500
+		max_strength = 550
+		manpower = 5000
+		naval_dominance_factor = 450
+	}
+
+	HAU_prize_bc = {
+		year = 993
+		can_be_produced = { always = no }
+		is_archetype = yes
+		is_buildable = no
+		type = capital_ship
+		group_by = archetype
+		priority = 1600
+		interface_category = interface_category_capital_ships
+
+		lg_armor_piercing = 10
+		lg_attack = 12
+		hg_armor_piercing = 30
+		hg_attack = 34
+		torpedo_attack = 0
+		sub_attack = 0
+		anti_air_attack = 8
+		armor_value = 20
+		surface_detection = 22
+		sub_detection = 1
+		surface_visibility = 18
+		naval_speed = 27
+		reliability = 0.85
+		naval_range = 3400
+		max_strength = 310
+		fuel_consumption = 55
+		build_cost_ic = 2800
+		resources = { steel = 3 }
+		manpower = 3500
+		naval_dominance_factor = 280
+	}
+
+	HAU_prize_bc_1 = {
+		year = 993
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 28
+		hg_attack = 30
+		armor_value = 18
+		naval_speed = 26
+		naval_range = 3000
+		max_strength = 290
+		manpower = 3200
+		naval_dominance_factor = 260
+	}
+
+	HAU_prize_bc_2 = {
+		year = 1007
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 34
+		hg_attack = 36
+		armor_value = 22
+		anti_air_attack = 12
+		naval_speed = 28
+		naval_range = 3500
+		max_strength = 330
+		manpower = 3600
+		naval_dominance_factor = 300
+	}
+
+	HAU_prize_bc_3 = {
+		year = 1011
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 38
+		hg_attack = 42
+		armor_value = 25
+		anti_air_attack = 15
+		naval_speed = 29
+		naval_range = 4000
+		max_strength = 360
+		manpower = 3900
+		naval_dominance_factor = 325
+	}
+
+	HAU_prize_bc_4 = {
+		year = 1015
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 44
+		hg_attack = 48
+		armor_value = 28
+		anti_air_attack = 18
+		naval_speed = 30
+		naval_range = 4500
+		max_strength = 400
+		manpower = 4200
+		naval_dominance_factor = 350
+	}
+
+	HAU_prize_bc_5 = {
+		year = 1019
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 50
+		hg_attack = 54
+		armor_value = 32
+		anti_air_attack = 22
+		naval_speed = 32
+		naval_range = 5000
+		max_strength = 440
+		manpower = 4400
+		naval_dominance_factor = 375
+	}
+
+	HAU_prize_bc_6 = {
+		year = 1023
+		archetype = HAU_prize_bc
+		priority = 1600
+		hg_armor_piercing = 54
+		hg_attack = 60
+		armor_value = 36
+		anti_air_attack = 26
+		naval_speed = 34
+		naval_range = 5500
+		max_strength = 480
+		manpower = 4600
+		naval_dominance_factor = 400
+	}
+
+	HAU_prize_ca = {
+		year = 993
+		can_be_produced = { always = no }
+		is_archetype = yes
+		is_buildable = no
+		type = capital_ship
+		group_by = archetype
+		priority = 1900
+		interface_category = interface_category_capital_ships
+
+		lg_armor_piercing = 10
+		lg_attack = 14
+		hg_armor_piercing = 18
+		hg_attack = 20
+		torpedo_attack = 0
+		sub_attack = 0
+		anti_air_attack = 6
+		armor_value = 10
+		surface_detection = 24
+		sub_detection = 2
+		surface_visibility = 14
+		naval_speed = 31
+		reliability = 0.85
+		naval_range = 3000
+		max_strength = 120
+		fuel_consumption = 30
+		build_cost_ic = 1900
+		resources = { steel = 3 }
+		manpower = 900
+		naval_dominance_factor = 115
+	}
+
+	HAU_prize_ca_1 = {
+		year = 993
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 14
+		hg_attack = 16
+		armor_value = 8
+		naval_speed = 29
+		naval_range = 2500
+		max_strength = 100
+		manpower = 700
+		naval_dominance_factor = 100
+	}
+
+	HAU_prize_ca_2 = {
+		year = 1007
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 18
+		hg_attack = 20
+		armor_value = 10
+		anti_air_attack = 8
+		naval_speed = 30
+		naval_range = 3000
+		max_strength = 110
+		manpower = 800
+		naval_dominance_factor = 115
+	}
+
+	HAU_prize_ca_3 = {
+		year = 1011
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 22
+		hg_attack = 24
+		armor_value = 12
+		anti_air_attack = 10
+		naval_speed = 32
+		naval_range = 3500
+		max_strength = 120
+		manpower = 1000
+		naval_dominance_factor = 130
+	}
+
+	HAU_prize_ca_4 = {
+		year = 1015
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 26
+		hg_attack = 28
+		armor_value = 14
+		anti_air_attack = 12
+		naval_speed = 33
+		naval_range = 4000
+		max_strength = 130
+		manpower = 1200
+		naval_dominance_factor = 160
+	}
+
+	HAU_prize_ca_5 = {
+		year = 1019
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 30
+		hg_attack = 32
+		armor_value = 16
+		anti_air_attack = 14
+		naval_speed = 34
+		naval_range = 4500
+		max_strength = 140
+		manpower = 1400
+		naval_dominance_factor = 190
+	}
+
+	HAU_prize_ca_6 = {
+		year = 1023
+		archetype = HAU_prize_ca
+		priority = 1900
+		hg_armor_piercing = 34
+		hg_attack = 36
+		armor_value = 18
+		anti_air_attack = 16
+		naval_speed = 35
+		naval_range = 5000
+		max_strength = 150
+		manpower = 1600
+		naval_dominance_factor = 220
+	}
+}
