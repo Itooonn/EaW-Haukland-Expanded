@@ -1,4 +1,4 @@
-﻿HAU_EXP_capital_port = {
+HAU_EXP_capital_port = {
 	controls_state = 659
 	controls_province = 7463
 	659 = { any_province_building_level = { province = { id = 7463 } building = naval_base level > 0 } }

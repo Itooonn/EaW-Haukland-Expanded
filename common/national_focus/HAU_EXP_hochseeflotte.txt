@@ -1,4 +1,4 @@
-﻿shared_focus = {
+shared_focus = {
 	id = HAU_EXP_beyond_the_weltenfresser
 	icon = GFX_goal_generic_construct_naval_dockyard
 	relative_position_id = HAU_EXP_capital_root_placeholder

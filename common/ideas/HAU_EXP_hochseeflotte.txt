@@ -1,4 +1,4 @@
-﻿ideas = {
+ideas = {
 	country = {
 		HAU_EXP_capital_program = {
 			allowed = { always = no }

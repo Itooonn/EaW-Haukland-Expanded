@@ -1,4 +1,4 @@
-﻿technologies = {
+technologies = {
 	HAU_EXP_armada_stats_cruisers = {
 		allow = { always = no }
 		research_cost = 1

@@ -1,4 +1,4 @@
-﻿HAU_EXP_seeadler_design = {
+HAU_EXP_seeadler_design = {
 	if = {
 		limit = { NOT = { has_country_flag = HAU_EXP_seeadler_designed } HAU_EXP_seeadler_technology = yes }
 		if = {

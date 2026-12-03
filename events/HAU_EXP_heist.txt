@@ -1,4 +1,4 @@
-﻿add_namespace = hau_heist
+add_namespace = hau_heist
 country_event = {
 	id = hau_heist.1
 	title = hau_heist.1.t
@@ -48,6 +48,7 @@ country_event = {
 		clr_country_flag = HAU_EXP_mode_heavy_cruiser
 		clr_country_flag = HAU_EXP_mode_battlecruiser
 		clr_country_flag = HAU_EXP_repeat_battleship
+		clr_country_flag = HAU_EXP_target_selected
 		clear_global_event_target = HAU_EXP_heist_target
 		}
 	}
@@ -63,6 +64,7 @@ country_event = {
 		clr_country_flag = HAU_EXP_mode_heavy_cruiser
 		clr_country_flag = HAU_EXP_mode_battlecruiser
 		clr_country_flag = HAU_EXP_repeat_battleship
+		clr_country_flag = HAU_EXP_target_selected
 		clear_global_event_target = HAU_EXP_heist_target
 	}
 }
@@ -98,7 +100,7 @@ country_event = {
 	option = { name = hau_heist.7.a add_opinion_modifier = { target = HAU modifier = HAU_EXP_piracy_protest } }
 	option = { name = hau_heist.7.b HAU = { add_timed_idea = { idea = HAU_EXP_sanctions days = 180 } } }
 	option = { name = hau_heist.7.c HAU = { country_event = { id = hau_heist.8 } } }
-	option = { name = hau_heist.7.d trigger = { NOT = { has_war_with = HAU } } create_wargoal = { type = puppet_wargoal_focus target = HAU } ai_chance = { factor = 1 modifier = { factor = 0 has_war = yes } } }
+	option = { name = hau_heist.7.d_opt trigger = { NOT = { has_war_with = HAU } } create_wargoal = { type = puppet_wargoal_focus target = HAU } ai_chance = { factor = 1 modifier = { factor = 0 has_war = yes } } }
 	option = { name = hau_heist.7.e }
 }
 country_event = {
@@ -131,4 +133,82 @@ country_event = {
 	desc = hau_heist.11.d
 	is_triggered_only = yes
 	option = { name = hau_heist.11.a }
+}
+country_event = {
+	id = hau_heist.12
+	title = hau_heist.12.t
+	desc = hau_heist.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_other_country = {
+				limit = { HAU_EXP_heist_ordinary = yes }
+				save_event_target_as = HAU_EXP_cand_1
+			}
+			random_other_country = {
+				limit = {
+					HAU_EXP_heist_ordinary = yes
+					NOT = { tag = event_target:HAU_EXP_cand_1 }
+				}
+				save_event_target_as = HAU_EXP_cand_2
+			}
+			random_other_country = {
+				limit = {
+					HAU_EXP_heist_ordinary = yes
+					NOT = { tag = event_target:HAU_EXP_cand_1 }
+					NOT = { tag = event_target:HAU_EXP_cand_2 }
+				}
+				save_event_target_as = HAU_EXP_cand_3
+			}
+			random_other_country = {
+				limit = {
+					HAU_EXP_heist_ordinary = yes
+					NOT = { tag = event_target:HAU_EXP_cand_1 }
+					NOT = { tag = event_target:HAU_EXP_cand_2 }
+					NOT = { tag = event_target:HAU_EXP_cand_3 }
+				}
+				save_event_target_as = HAU_EXP_cand_4
+			}
+		}
+	}
+	option = {
+		name = hau_heist.12.a
+		trigger = { event_target:HAU_EXP_cand_1 = { exists = yes } }
+		set_country_flag = HAU_EXP_target_selected
+		event_target:HAU_EXP_cand_1 = { save_global_event_target_as = HAU_EXP_heist_target }
+		country_event = { id = hau_heist.13 }
+	}
+	option = {
+		name = hau_heist.12.b
+		trigger = { event_target:HAU_EXP_cand_2 = { exists = yes } }
+		set_country_flag = HAU_EXP_target_selected
+		event_target:HAU_EXP_cand_2 = { save_global_event_target_as = HAU_EXP_heist_target }
+		country_event = { id = hau_heist.13 }
+	}
+	option = {
+		name = hau_heist.12.c
+		trigger = { event_target:HAU_EXP_cand_3 = { exists = yes } }
+		set_country_flag = HAU_EXP_target_selected
+		event_target:HAU_EXP_cand_3 = { save_global_event_target_as = HAU_EXP_heist_target }
+		country_event = { id = hau_heist.13 }
+	}
+	option = {
+		name = hau_heist.12.e
+		trigger = { event_target:HAU_EXP_cand_4 = { exists = yes } }
+		set_country_flag = HAU_EXP_target_selected
+		event_target:HAU_EXP_cand_4 = { save_global_event_target_as = HAU_EXP_heist_target }
+		country_event = { id = hau_heist.13 }
+	}
+	option = {
+		name = hau_heist.12.f
+	}
+}
+country_event = {
+	id = hau_heist.13
+	title = hau_heist.13.t
+	desc = hau_heist.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = hau_heist.13.a }
 }

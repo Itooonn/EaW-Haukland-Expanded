@@ -1,4 +1,4 @@
-﻿HAU_EXP_grand_heist_category = {
+HAU_EXP_grand_heist_category = {
 	HAU_EXP_raid_legendary = {
 		icon = generic_naval
 		targets_dynamic = yes
@@ -13,6 +13,7 @@
 			set_country_flag = HAU_EXP_crew_at_sea
 			add_to_variable = { loot = -30 }
 			set_country_flag = HAU_EXP_mode_legendary
+			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			country_event = { id = hau_heist.1 }
 		}
@@ -32,6 +33,7 @@
 			set_country_flag = HAU_EXP_crew_at_sea
 			add_to_variable = { loot = -6 }
 			set_country_flag = HAU_EXP_mode_heavy_cruiser
+			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			country_event = { id = hau_heist.1 }
 		}
@@ -51,10 +53,28 @@
 			set_country_flag = HAU_EXP_crew_at_sea
 			add_to_variable = { loot = -6 }
 			set_country_flag = HAU_EXP_mode_battlecruiser
+			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			country_event = { id = hau_heist.1 }
 		}
 		ai_will_do = { factor = 1 }
+	}
+	HAU_EXP_choose_target_event = {
+		icon = generic_naval
+		visible = {
+			has_completed_focus = HAU_EXP_admiralties_most_wanted
+			NOT = { has_country_flag = HAU_EXP_crew_at_sea }
+			NOT = { has_country_flag = HAU_EXP_restoring }
+		}
+		available = {
+			any_other_country = {
+				HAU_EXP_heist_ordinary = yes
+			}
+		}
+		complete_effect = {
+			country_event = { id = hau_heist.12 }
+		}
+		ai_will_do = { factor = 0 }
 	}
 	HAU_EXP_select_prize = {
 		icon = generic_naval
@@ -62,7 +82,11 @@
 		target_root_trigger = { tag = HAU NOT = { has_country_flag = HAU_EXP_crew_at_sea } }
 		target_trigger = { FROM = { HAU_EXP_heist_ordinary = yes } }
 		visible = { NOT = { has_country_flag = HAU_EXP_restoring } has_completed_focus = HAU_EXP_admiralties_most_wanted }
-		complete_effect = { FROM = { save_global_event_target_as = HAU_EXP_heist_target } }
+		complete_effect = {
+			set_country_flag = HAU_EXP_target_selected
+			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
+			country_event = { id = hau_heist.13 }
+		}
 		ai_will_do = { factor = 1 }
 	}
 	HAU_EXP_investigate_fleets = {
@@ -168,13 +192,13 @@
 		complete_effect = { add_to_variable = { loot = -3 } }
 		cancel_trigger = { OR = { NOT = { controls_province = 7463 } NOT = { HAU_EXP_prize_valid = yes } } }
 		cancel_effect = { add_to_variable = { loot = 3 } }
-		remove_effect = { if = { limit = { controls_province = 7463 HAU_EXP_prize_valid = yes } HAU_EXP_deliver_prize = yes clr_country_flag = HAU_EXP_restoring clear_global_event_target = HAU_EXP_heist_target clr_country_flag = HAU_EXP_mode_legendary clr_country_flag = HAU_EXP_mode_heavy_cruiser clr_country_flag = HAU_EXP_mode_battlecruiser } }
+		remove_effect = { if = { limit = { controls_province = 7463 HAU_EXP_prize_valid = yes } HAU_EXP_deliver_prize = yes clr_country_flag = HAU_EXP_restoring clr_country_flag = HAU_EXP_target_selected clear_global_event_target = HAU_EXP_heist_target clr_country_flag = HAU_EXP_mode_legendary clr_country_flag = HAU_EXP_mode_heavy_cruiser clr_country_flag = HAU_EXP_mode_battlecruiser } }
 		ai_will_do = { factor = 10 }
 	}
 	HAU_EXP_write_off_prize = {
 		icon = generic_naval
 		visible = { has_country_flag = HAU_EXP_restoring NOT = { HAU_EXP_prize_valid = yes } }
-		complete_effect = { clr_country_flag = HAU_EXP_restoring clear_global_event_target = HAU_EXP_heist_target clr_country_flag = HAU_EXP_mode_legendary clr_country_flag = HAU_EXP_mode_heavy_cruiser clr_country_flag = HAU_EXP_mode_battlecruiser }
+		complete_effect = { clr_country_flag = HAU_EXP_restoring clr_country_flag = HAU_EXP_target_selected clear_global_event_target = HAU_EXP_heist_target clr_country_flag = HAU_EXP_mode_legendary clr_country_flag = HAU_EXP_mode_heavy_cruiser clr_country_flag = HAU_EXP_mode_battlecruiser }
 		ai_will_do = { factor = 10 }
 	}
 	HAU_EXP_launch_heist = {

@@ -1,4 +1,4 @@
-﻿shared_focus = {
+shared_focus = {
 	id = HAU_EXP_why_build_what_we_can_steal
 	icon = GFX_goal_generic_navy_battleship
 	relative_position_id = HAU_EXP_capital_root_placeholder
@@ -10,7 +10,11 @@
 	
 	completion_reward = {
 		navy_experience = 25
-		add_to_variable = { loot = 5 }
+		add_to_variable = {
+			loot = 5
+			tooltip = HAU_EXP_gain_5_loot_tt
+		}
+		unlock_decision_category_tooltip = HAU_EXP_grand_heist_category
 	}
 }
 
@@ -24,7 +28,13 @@ shared_focus = {
 	prerequisite = { focus = HAU_EXP_why_build_what_we_can_steal }
 	
 	completion_reward = {
-		add_to_variable = { HAU_naval_raiding_probability_var = 5 }
+		add_to_variable = {
+			HAU_naval_raiding_probability_var = 5
+			tooltip = HAU_naval_raiding_effectiveness_tt
+		}
+		unlock_decision_tooltip = HAU_EXP_choose_target_event
+		unlock_decision_tooltip = HAU_EXP_select_prize
+		country_event = { id = hau_heist.12 }
 	}
 }
 
@@ -38,8 +48,13 @@ shared_focus = {
 	prerequisite = { focus = HAU_EXP_admiralties_most_wanted }
 	
 	completion_reward = {
-		add_to_variable = { HAU_EXP_heist_preparation = 20 }
+		add_to_variable = {
+			HAU_EXP_heist_preparation = 20
+			tooltip = HAU_EXP_prep_20_tt
+		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		unlock_decision_tooltip = HAU_EXP_maritime_intelligence
+		unlock_decision_tooltip = HAU_EXP_foreign_documents
 	}
 }
 
@@ -54,8 +69,12 @@ shared_focus = {
 	
 	completion_reward = {
 		navy_experience = 25
-		add_to_variable = { HAU_EXP_heist_preparation = 15 }
+		add_to_variable = {
+			HAU_EXP_heist_preparation = 15
+			tooltip = HAU_EXP_prep_15_tt
+		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		unlock_decision_tooltip = HAU_EXP_finance_squadron
 	}
 }
 
@@ -69,8 +88,12 @@ shared_focus = {
 	prerequisite = { focus = HAU_EXP_eyes_across_the_oceans }
 	
 	completion_reward = {
-		add_to_variable = { HAU_EXP_heist_preparation = 15 }
+		add_to_variable = {
+			HAU_EXP_heist_preparation = 15
+			tooltip = HAU_EXP_prep_15_tt
+		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		unlock_decision_tooltip = HAU_EXP_reduce_suspicion
 	}
 }
 
@@ -85,8 +108,12 @@ shared_focus = {
 	
 	completion_reward = {
 		navy_experience = 50
-		add_to_variable = { HAU_EXP_heist_preparation = 25 }
+		add_to_variable = {
+			HAU_EXP_heist_preparation = 25
+			tooltip = HAU_EXP_prep_25_tt
+		}
 		clamp_variable = { var = HAU_EXP_heist_preparation min = 0 max = 100 }
+		unlock_decision_tooltip = HAU_EXP_prize_crew
 	}
 }
 
@@ -100,7 +127,14 @@ shared_focus = {
 	prerequisite = { focus = HAU_EXP_friends_in_foreign_ports }
 	prerequisite = { focus = HAU_EXP_finest_of_our_pirates }
 	completion_reward = {
-		if = { limit = { HAU_EXP_heist_ready = yes } set_country_flag = HAU_EXP_crew_at_sea country_event = { id = hau_heist.1 } }
+		if = {
+			limit = { HAU_EXP_heist_ready = yes }
+			set_country_flag = HAU_EXP_crew_at_sea
+			country_event = { id = hau_heist.1 }
+		}
+		else = {
+			unlock_decision_tooltip = HAU_EXP_launch_heist
+		}
 	}
 }
 

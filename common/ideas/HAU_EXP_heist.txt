@@ -1,4 +1,4 @@
-﻿ideas = {
+ideas = {
 	country = {
 		HAU_EXP_active_squadron = { removal_cost = -1 modifier = { naval_speed_factor = 0.05 navy_max_range_factor = 0.05 } }
 		HAU_EXP_sanctions = { removal_cost = -1 modifier = { industrial_capacity_dockyard = -0.08 } }

@@ -1,5 +1,11 @@
 HAU_EXP_grand_heist_category = {
 	icon = generic_naval
-	allowed = { tag = HAU }
-	visible = { has_completed_focus = HAU_EXP_why_build_what_we_can_steal }
+	priority = 10
+	allowed = {
+		original_tag = HAU
+	}
+	visible = {
+		has_completed_focus = HAU_EXP_why_build_what_we_can_steal
+	}
+	visible_when_empty = yes
 }

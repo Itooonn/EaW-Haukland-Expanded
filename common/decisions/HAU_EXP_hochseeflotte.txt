@@ -1,4 +1,4 @@
-﻿HAU_naval_raiding = {
+HAU_naval_raiding = {
 	HAU_EXP_salvage_armaments = {
 		icon = generic_naval
 		visible = {

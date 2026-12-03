@@ -3475,6 +3475,25 @@ focus_tree = {
 	}
 
 	shared_focus = {
+		id = HAU_EXP_carrier_placeholder_7
+		icon = GFX_goal_generic_build_navy
+		x = 0
+		y = 2
+		relative_position_id = HAU_EXP_carrier_placeholder_4
+		cost = 5.00
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_5 }
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_6 }
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_carrier_placeholder_7"
+		}
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+	}
+
+	shared_focus = {
 		id = HAU_new_marines
 		icon = GFX_marinefocus
 		x = 0
@@ -4395,10 +4414,10 @@ focus_tree = {
 		cost = 6.00
 		prerequisite = {
 			focus = HAU_EXP_sovereign_of_the_seas
+			focus = HAU_a_grand_flagship
 			focus = HAU_EXP_armada_of_stolen_steel
-			focus = HAU_EXP_carrier_placeholder_5
-			focus = HAU_EXP_carrier_placeholder_6
 		}
+		prerequisite = { focus = HAU_EXP_carrier_placeholder_7 }
 		prerequisite = { focus = HAU_EXP_marine_placeholder_5 }
 		prerequisite = { focus = HAU_EXP_corsair_surface_fleet }
 		prerequisite = {
@@ -4424,7 +4443,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_EXP_capital_root_placeholder
 		icon = GFX_goal_generic_build_navy
-		x = -12
+		x = -14
 		y = 1
 		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 5.00

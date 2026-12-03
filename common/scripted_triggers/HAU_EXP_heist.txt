@@ -1,56 +1,14 @@
-﻿HAU_EXP_heist_ordinary = {
+HAU_EXP_heist_ordinary = {
 	exists = yes
 	NOT = { tag = HAU }
 	NOT = { has_war_with = HAU }
 	has_navy_size = { size > 0 unit = battleship }
-	has_navy_size = { size < 2 unit = battleship }
-	has_navy_size = { size < 1 unit = battle_cruiser }
-	OR = {
-		has_navy_size = { size > 0 type = ship_hull_heavy_1 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_2 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_3 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_4 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_modern }
-		has_navy_size = { size > 0 type = ship_hull_heavy_5 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_6 }
-		has_navy_size = { size > 0 type = battleship_1 }
-		has_navy_size = { size > 0 type = battleship_2 }
-		has_navy_size = { size > 0 type = battleship_3 }
-		has_navy_size = { size > 0 type = battleship_4 }
-	}
-	NOT = { OR = {
-		has_navy_size = { size > 0 type = ship_hull_super_heavy_1 }
-		has_navy_size = { size > 0 type = ship_hull_super_heavy_2 }
-		has_navy_size = { size > 0 type = SH_battleship_1 }
-		has_navy_size = { size > 0 type = SH_battleship_2 }
-	} }
 }
 HAU_EXP_heist_legendary = {
 	exists = yes
 	NOT = { tag = HAU }
 	NOT = { has_war_with = HAU }
-	has_navy_size = { size > 0 unit = battleship }
-	has_navy_size = { size < 2 unit = battleship }
-	has_navy_size = { size < 1 unit = battle_cruiser }
-	OR = {
-		has_navy_size = { size > 0 type = ship_hull_super_heavy_1 }
-		has_navy_size = { size > 0 type = ship_hull_super_heavy_2 }
-		has_navy_size = { size > 0 type = SH_battleship_1 }
-		has_navy_size = { size > 0 type = SH_battleship_2 }
-	}
-	NOT = { OR = {
-		has_navy_size = { size > 0 type = ship_hull_heavy_1 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_2 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_3 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_4 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_modern }
-		has_navy_size = { size > 0 type = ship_hull_heavy_5 }
-		has_navy_size = { size > 0 type = ship_hull_heavy_6 }
-		has_navy_size = { size > 0 type = battleship_1 }
-		has_navy_size = { size > 0 type = battleship_2 }
-		has_navy_size = { size > 0 type = battleship_3 }
-		has_navy_size = { size > 0 type = battleship_4 }
-	} }
+	has_navy_size = { size > 0 unit = SH_battleship }
 }
 HAU_EXP_heist_ready = {
 	controls_province = 7463
@@ -59,9 +17,10 @@ HAU_EXP_heist_ready = {
 	HAU_EXP_prize_valid = yes
 }
 HAU_EXP_prize_valid = {
+	has_country_flag = HAU_EXP_target_selected
 	OR = {
 		AND = { NOT = { OR = { has_country_flag = HAU_EXP_mode_legendary has_country_flag = HAU_EXP_mode_heavy_cruiser has_country_flag = HAU_EXP_mode_battlecruiser } } event_target:HAU_EXP_heist_target = { HAU_EXP_heist_ordinary = yes } }
-		AND = { has_country_flag = HAU_EXP_mode_legendary event_target:HAU_EXP_heist_target = { exists = yes NOT = { tag = HAU } NOT = { has_war_with = HAU } HAU_EXP_heist_legendary = yes } }
+		AND = { has_country_flag = HAU_EXP_mode_legendary event_target:HAU_EXP_heist_target = { HAU_EXP_heist_legendary = yes } }
 		AND = { has_country_flag = HAU_EXP_mode_heavy_cruiser event_target:HAU_EXP_heist_target = { exists = yes NOT = { tag = HAU } NOT = { has_war_with = HAU } has_navy_size = { size > 0 unit = heavy_cruiser } } }
 		AND = { has_country_flag = HAU_EXP_mode_battlecruiser event_target:HAU_EXP_heist_target = { exists = yes NOT = { tag = HAU } NOT = { has_war_with = HAU } has_navy_size = { size > 0 unit = battle_cruiser } } }
 	}
