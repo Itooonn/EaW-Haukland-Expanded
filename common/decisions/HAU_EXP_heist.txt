@@ -22,7 +22,7 @@ HAU_EXP_grand_heist_category = {
 			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			HAU_EXP_update_heist_odds = yes
-			country_event = { id = hau_heist.1 }
+			country_event = { id = hau_heist.1 days = 3 }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -49,7 +49,7 @@ HAU_EXP_grand_heist_category = {
 			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			HAU_EXP_update_heist_odds = yes
-			country_event = { id = hau_heist.1 }
+			country_event = { id = hau_heist.1 days = 3 }
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -76,7 +76,7 @@ HAU_EXP_grand_heist_category = {
 			set_country_flag = HAU_EXP_target_selected
 			FROM = { save_global_event_target_as = HAU_EXP_heist_target }
 			HAU_EXP_update_heist_odds = yes
-			country_event = { id = hau_heist.1 }
+			country_event = { id = hau_heist.1 days = 3 }
 		}
 		ai_will_do = { factor = 1 }
 	}
