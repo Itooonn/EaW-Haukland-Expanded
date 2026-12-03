@@ -4887,7 +4887,7 @@ focus_tree = {
 	shared_focus = {
 		id = HAU_EXP_capital_root_placeholder
 		icon = GFX_goal_generic_build_navy
-		x = -14
+		x = -12
 		y = 1
 		relative_position_id = HAU_EXP_naval_infra_capstone
 		cost = 5.00
@@ -4898,6 +4898,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HAU_EXP_capital_root_placeholder"
+			navy_experience = 15
 		}
 		search_filters = { FOCUS_FILTER_NAVY_BONUS }
 	}
